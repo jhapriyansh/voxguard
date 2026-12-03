@@ -1,11 +1,11 @@
 # PROGRESS
-Last updated: 2026-12-04 00:54 IST by Antigravity CLI (Gemini 4 Hydrogen)
+Last updated: 2026-12-04 01:02 IST by Antigravity CLI (Gemini 4 Hydrogen)
 
 ## CURRENT STATE
-T-022 complete (`914f261`): `src/voxguard/policy/templates.py`, `src/voxguard/policy/packs/lending_voice_v1.yaml` (all 13 P0 rules), and 26 validated positive/negative fixtures in `tests/fixtures/rules/` (`policy-lint` OK, `make verify`: 65 passed, 1 skipped).
+T-023 complete (`4b298c6`): per-call streaming engine (`StreamingAuditor`, `ReorderBuffer`, `__slots__` `CallState`, `CallVerdict`) passing all 26 P0 rule fixtures, streaming S0 emission, dedupe/conflict detection, and TTL eviction (`make verify`: 68 passed, 1 skipped).
 
 ## NEXT ACTION
-T-023: Implement per-call streaming engine in `src/voxguard/engine/` (`verdict.py`, `reorder.py`, `call_state.py`, `evaluator.py`) with bounded reorder buffer, `(call_id, seq)` dedupe/conflict detection, S0 streaming emission, obligation deadlines, and TTL eviction + unit tests.
+T-024: Implement deliberately simple whole-transcript reference oracle (`src/voxguard/engine/oracle.py`) and Hypothesis equivalence tests comparing oracle vs streaming engine under random traces, permutations, duplicates, drops, and conflicts (`tests/invariants/test_oracle_equivalence.py`).
 
 ## KNOWN RED
 none
@@ -14,6 +14,7 @@ none
 Docker Desktop daemon is not running on host (`docker.sock` absent), so `docker build` / `make run` could not be executed yet; clean local venv install from `requirements.lock` passed.
 
 ## HISTORY (newest first)
+- 2026-12-04 01:02 IST | T-023 | 4b298c6 | Per-call streaming engine, reorder buffer, dedupe, TTL eviction, and all 26 P0 rule fixture checks green under `make verify`.
 - 2026-12-04 00:54 IST | T-022 | 914f261 | Compiled rule templates, default 13-rule P0 pack (`lending_voice_v1.yaml`), and 26 rule fixtures green under `make verify`.
 - 2026-12-04 00:48 IST | T-021 | 0d98dc7 | Speaker-scoped detector registry and structural/P0 detectors with INV-11 context-preserving redaction green under `make verify`.
 - 2026-12-03 20:06 IST | T-020 | 6da94a3 | Safe expression parser, YAML pack loader with canonical SHA-256 hashing, and `voxguard policy-lint` green under `make verify`.
