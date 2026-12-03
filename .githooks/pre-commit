@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MAX_BYTES=2097152
+
+# 1. Block staged files larger than 2 MB.
+while IFS= read -r -d '' file; do
+    if [ -f "$file" ]; then
+        size=$(wc -c < "$file" | tr -d ' ')
+        if [ "$size" -gt "$MAX_BYTES" ]; then
+            echo "[pre-commit] ERROR: '$file' is ${size} bytes (> 2 MB limit)." >&2
+            exit 1
+        fi
+    fi
+done < <(git diff --cached --name-only --diff-filter=ACM -z)
+
+# 2. Block common secret patterns in staged additions.
+if git diff --cached --unified=0 | grep -E '^\+' | grep -vE '^\+\+\+' | grep -qE '(-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,})'; then
+    echo "[pre-commit] ERROR: Potential secret or private key detected in staged diff." >&2
+    exit 1
+fi
+
+# 3. Run ruff format check on staged Python files if any.
+STAGED_PY=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.py$' || true)
+if [ -n "$STAGED_PY" ]; then
+    RUFF=""
+    if [ -x ".venv/bin/ruff" ]; then
+        RUFF=".venv/bin/ruff"
+    elif command -v ruff >/dev/null 2>&1; then
+        RUFF="$(command -v ruff)"
+    fi
+    if [ -n "$RUFF" ]; then
+        # shellcheck disable=SC2086
+        "$RUFF" format --check $STAGED_PY
+    fi
+fi
