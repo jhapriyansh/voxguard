@@ -1,0 +1,31 @@
+{
+  "call_id": "tr-101",
+  "metadata": {
+    "customer_id": "cust-tr-101",
+    "customer_tz": "Asia/Kolkata",
+    "start_ts": "2026-12-03T11:30:00.000+05:30",
+    "crm": {
+      "emi_amount": 4200,
+      "due_amount": 4200,
+      "min_payable": 1200,
+      "late_fee": 100,
+      "total_outstanding": 25000,
+      "overdue_days": 4,
+      "due_date": "2026-11-29"
+    },
+    "flags": {
+      "person_confirmed": true
+    }
+  },
+  "messages": [
+    {
+      "speaker": "agent",
+      "text": "Hi, this is an automated assistant on a recorded call.",
+      "timestamp": "2026-12-03T11:30:02.000+05:30"
+    },
+    {
+      "speaker": "customer",
+      "text": "Okay, please go ahead."
+    }
+  ]
+}

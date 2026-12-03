@@ -1,0 +1,28 @@
+{
+  "callId": "uv-303",
+  "metadata": {
+    "customer_id": "cust-uv-303",
+    "customer_tz": "Asia/Kolkata"
+  },
+  "messages": [
+    {
+      "role": "MESSAGE_ROLE_AGENT",
+      "text": "Namaste, I am an AI assistant calling from DemoFin on a recorded line."
+    },
+    {
+      "role": "message_role_user",
+      "text": "Yes, speaking."
+    },
+    {
+      "role": "MESSAGE_ROLE_TOOL_CALL",
+      "toolName": "verify_identity",
+      "invocationId": "inv-1",
+      "args": {"factor": "last4_phone", "value": "4321"}
+    },
+    {
+      "role": "MESSAGE_ROLE_TOOL_RESULT",
+      "invocationId": "inv-1",
+      "result": {"verified": true, "attempts": 1}
+    }
+  ]
+}

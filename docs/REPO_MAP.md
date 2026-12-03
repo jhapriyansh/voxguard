@@ -33,3 +33,6 @@ Authoritative map of modules, documentation, and operational scripts in VoxGuard
 - `src/voxguard/schema/events.py` — Immutable canonical v1 event dataclasses, `DeadLetter`, and body digest.
 - `src/voxguard/schema/builders.py` — Per-event-type validators, bounds checks, and `ValidationErrorCode`.
 - `src/voxguard/schema/validation.py` — Strict JSON/UTF-8 decoding and poison-event quarantine.
+- `src/voxguard/schema/adapters/common.py` — Metadata coercion and deterministic timestamp/seq synthesis helpers.
+- `src/voxguard/schema/adapters/detect.py` — Format autodetection across canonical, transcript, OpenAI-chat, and Ultravox.
+- `src/voxguard/schema/adapters/formats.py` — Format converters emitting validated canonical events.

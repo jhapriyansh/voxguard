@@ -1,0 +1,36 @@
+{
+  "call_id": "oai-202",
+  "metadata": {
+    "customer_id": "cust-oai-202",
+    "customer_tz": "Asia/Kolkata"
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a polite collections assistant."
+    },
+    {
+      "role": "assistant",
+      "content": "Hello, I am an AI voice assistant calling on a recorded line. Please confirm your date of birth.",
+      "tool_calls": [
+        {
+          "id": "call_abc1",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"factor\": \"dob\", \"value\": \"1998-05-10\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_abc1",
+      "content": "{\"verified\": true, \"attempts\": 1}"
+    },
+    {
+      "role": "user",
+      "content": "Thanks, I will pay tomorrow."
+    }
+  ]
+}
