@@ -1,11 +1,11 @@
 # PROGRESS
-Last updated: 2026-12-03 20:06 IST by Antigravity CLI (Gemini 4 Hydrogen)
+Last updated: 2026-12-04 00:48 IST by Antigravity CLI (Gemini 4 Hydrogen)
 
 ## CURRENT STATE
-T-020 complete (`6da94a3`): safe recursive-descent expression parser/evaluator (`expr.py`), YAML pack loader with canonical SHA-256 hashing (`loader.py`), and static linter + `voxguard policy-lint` CLI (`lint.py`) (`make verify`: 59 passed, 1 skipped).
+T-021 complete (`0d98dc7`): speaker-scoped `DetectorRegistry` and structural/P0 detectors (`account_disclosure`, `amount_mentions`, `pii_readback`, `credential_request`, `ai_disclosure`, `recording_notice`, `concession_promise`, `wrong_person`, `optout_request`, `human_request`, `dispute`) with context-aware INV-11 redaction (`make verify`: 63 passed, 1 skipped).
 
 ## NEXT ACTION
-T-021: Implement `src/voxguard/detectors/registry.py` and `src/voxguard/detectors/structural.py` (detector contract `detect(normalized_turn, call_state) -> list[Match]`, speaker filtering, structural detectors for `account_disclosure`, `amount_mentions`, `pii_readback`, `credential_request`, `ai_disclosure`, `recording_notice`, `optout_request`, `human_request`, `dispute`, `wrong_person`, `concession_promise`, and tool/verification state helpers) + `tests/unit/test_detectors_structural.py`.
+T-022: Implement rule templates (`src/voxguard/policy/templates.py`), default pack (`src/voxguard/policy/packs/lending_voice_v1.yaml`) with all 13 P0 rules (`R-001, R-002, R-010, R-011, R-012, R-014, R-024, R-030, R-032, R-040, R-041, R-042, R-050`), and positive/negative fixtures in `tests/fixtures/rules/`, plus unit tests + `voxguard policy-lint`.
 
 ## KNOWN RED
 none
@@ -14,6 +14,7 @@ none
 Docker Desktop daemon is not running on host (`docker.sock` absent), so `docker build` / `make run` could not be executed yet; clean local venv install from `requirements.lock` passed.
 
 ## HISTORY (newest first)
+- 2026-12-04 00:48 IST | T-021 | 0d98dc7 | Speaker-scoped detector registry and structural/P0 detectors with INV-11 context-preserving redaction green under `make verify`.
 - 2026-12-03 20:06 IST | T-020 | 6da94a3 | Safe expression parser, YAML pack loader with canonical SHA-256 hashing, and `voxguard policy-lint` green under `make verify`.
 - 2026-12-03 19:58 IST | T-015 | b62bd96 | Injectable Clock abstraction and DST-aware IANA time-zone helpers green across Asia/Kolkata, America/New_York, and Europe/London.
 - 2026-12-03 19:56 IST | T-014 | 0a7ad9d | Luhn/Verhoeff PII detectors, credential solicitation detector, and canonical `redact()` green under `make verify`.
