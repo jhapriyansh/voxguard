@@ -29,3 +29,7 @@ Authoritative map of modules, documentation, and operational scripts in VoxGuard
 - `src/voxguard/__init__.py` — Package version metadata (`__version__`).
 - `src/voxguard/__main__.py` — Module entry point (`python -m voxguard`).
 - `src/voxguard/cli.py` — Command-line interface with deterministic exit codes.
+- `src/voxguard/schema/context.py` — Immutable `CrmSnapshot`, `CallFlags`, and `CallContext`.
+- `src/voxguard/schema/events.py` — Immutable canonical v1 event dataclasses, `DeadLetter`, and body digest.
+- `src/voxguard/schema/builders.py` — Per-event-type validators, bounds checks, and `ValidationErrorCode`.
+- `src/voxguard/schema/validation.py` — Strict JSON/UTF-8 decoding and poison-event quarantine.
