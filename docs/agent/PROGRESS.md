@@ -1,11 +1,11 @@
 # PROGRESS
-Last updated: 2026-12-03 19:56 IST by Antigravity CLI (Gemini 4 Hydrogen)
+Last updated: 2026-12-03 19:58 IST by Antigravity CLI (Gemini 4 Hydrogen)
 
 ## CURRENT STATE
-T-014 complete (`0a7ad9d`): Luhn card (spaces/dashes/spoken digits), Verhoeff Aadhaar, PAN, phone, OTP readback, credential solicitation, and canonical `redact()` (`make verify`: 51 passed, 1 skipped).
+M1 complete (`b62bd96`): schema/validation/adapters, linear-time text normalization with offset maps, monetary amount extractor, Luhn/Verhoeff PII detectors + `redact()`, and Clock/DST-aware timezone helpers (`make verify`: 55 passed, 1 skipped).
 
 ## NEXT ACTION
-T-015: Implement Clock abstraction (`Clock` protocol, `SystemClock`, `ManualClock`) and time-zone helpers (customer local time, permitted calling window checks, local calendar-day buckets, rolling 7-day window helpers) in `src/voxguard/schema/clock.py` (or `src/voxguard/timeutil.py`) + unit tests across `Asia/Kolkata`, `America/New_York` (DST), and `Europe/London` (DST) in `tests/unit/test_clock_tz.py`.
+T-020: Implement `src/voxguard/policy/expr.py` (safe recursive-descent parser & evaluator for comparisons, and/or/not, dotted paths, in, literals — no eval), `src/voxguard/policy/loader.py` (YAML pack loading & canonical SHA-256 hashing), and `src/voxguard/policy/lint.py` (linter checks + `voxguard policy-lint` CLI wiring) + unit tests.
 
 ## KNOWN RED
 none
@@ -14,6 +14,7 @@ none
 Docker Desktop daemon is not running on host (`docker.sock` absent), so `docker build` / `make run` could not be executed yet; clean local venv install from `requirements.lock` passed.
 
 ## HISTORY (newest first)
+- 2026-12-03 19:58 IST | T-015 | b62bd96 | Injectable Clock abstraction and DST-aware IANA time-zone helpers green across Asia/Kolkata, America/New_York, and Europe/London.
 - 2026-12-03 19:56 IST | T-014 | 0a7ad9d | Luhn/Verhoeff PII detectors, credential solicitation detector, and canonical `redact()` green under `make verify`.
 - 2026-12-03 19:51 IST | T-013 | aba1411 | Monetary amount extractor with Indian/Western/word/Hinglish forms, negative exclusions, and Hypothesis round-trip tests green under `make verify`.
 - 2026-12-03 19:36 IST | T-012 | bf583d5 | Deterministic linear-time text normalization with offset maps and Hypothesis idempotence tests green under `make verify`.

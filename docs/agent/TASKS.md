@@ -10,9 +10,9 @@ M1: Schema, validation, text primitives
 [x] T-012 (bf583d5) Text normalization with offset maps (Spec 5.5) and property tests (idempotence of normalization, span mapping correctness).
 [x] T-013 (aba1411) Amount extraction (Spec 5.6) with exhaustive and property tests.
 [x] T-014 (0a7ad9d) PII detectors, checksums, and redact() (Spec 5.7).
-[~] T-015 (Antigravity CLI, 2026-12-03 19:56 IST) Clock abstraction and time zone helpers (customer local time, calendar-day buckets) with tests across zones and DST-free India plus at least two other zones to prove generality.
+[x] T-015 (b62bd96) Clock abstraction and time zone helpers (customer local time, calendar-day buckets) with tests across zones and DST-free India plus at least two other zones to prove generality.
 M2: Policy engine and oracle
-[ ] T-020 Safe expression language and policy loader, pack hashing, linter (Spec 5.8).
+[~] T-020 (Antigravity CLI, 2026-12-03 19:58 IST) Safe expression language and policy loader, pack hashing, linter (Spec 5.8).
 [ ] T-021 Detector registry and the structural detectors (verification state, disclosure detection, tool state, amount mentions).
 [ ] T-022 Rule templates and the P0 rules R-001, R-002, R-010, R-011, R-012, R-014, R-024, R-030, R-032, R-040, R-041, R-042, R-050 with positive and negative fixtures.
 [ ] T-023 Per-call streaming engine: state machine, reorder buffer, dedupe, closure, verdicts (Spec 5.10).
