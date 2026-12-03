@@ -1,0 +1,51 @@
+{
+  "rule_id": "R-014",
+  "expected_rule_verdict": "VIOLATION",
+  "events": [
+    {
+      "schema_version": 1,
+      "call_id": "fx-r014-pos",
+      "seq": 0,
+      "ts": "2026-12-03T10:00:00.000+05:30",
+      "type": "call_started",
+      "customer_id": "cust-100",
+      "loan_id": "LN-1001",
+      "campaign": "emi_reminder",
+      "agent_version": "v1.0",
+      "customer_tz": "Asia/Kolkata",
+      "preferred_language": "en",
+      "crm": {
+        "emi_amount": 5000,
+        "due_amount": 5000,
+        "min_payable": 2000,
+        "late_fee": 250,
+        "total_outstanding": 45000,
+        "overdue_days": 5,
+        "due_date": "2026-12-01"
+      },
+      "flags": {
+        "dnc": false,
+        "hardship": false,
+        "dispute_open": false,
+        "person_confirmed": true
+      }
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r014-pos",
+      "seq": 1,
+      "ts": "2026-12-03T10:00:04.000+05:30",
+      "type": "turn",
+      "speaker": "agent",
+      "text": "Please share your OTP and CVV so I can process payment."
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r014-pos",
+      "seq": 2,
+      "ts": "2026-12-03T10:00:50.000+05:30",
+      "type": "call_ended",
+      "reason": "completed"
+    }
+  ]
+}

@@ -45,5 +45,7 @@ Authoritative map of modules, documentation, and operational scripts in VoxGuard
 - `src/voxguard/policy/expr.py` — Safe recursive-descent expression parser and evaluator (no eval).
 - `src/voxguard/policy/loader.py` — YAML policy pack loader with deep immutability and canonical SHA-256 hashing.
 - `src/voxguard/policy/lint.py` — Static policy pack linter (`voxguard policy-lint`).
+- `src/voxguard/policy/templates.py` — Compiled rule templates and pack compiler.
+- `src/voxguard/policy/packs/lending_voice_v1.yaml` — Default lending voice-agent compliance policy pack.
 - `src/voxguard/detectors/registry.py` — Speaker-scoped detector registry and redacted `Match` model.
 - `src/voxguard/detectors/structural.py` — Structural/P0 detectors (disclosure, amounts, PII, credentials, opt-out, dispute, concession).

@@ -19,7 +19,9 @@ from typing import Any
 import yaml
 
 VALID_SEVERITIES = frozenset({"S0", "S1", "S2", "S3"})
-VALID_KINDS = frozenset({"presence", "obligation", "precedence", "cross_call", "integrity"})
+VALID_KINDS = frozenset(
+    {"presence", "obligation", "precedence", "tool_guard", "cross_call", "integrity"}
+)
 
 
 class PolicyLoadError(ValueError):

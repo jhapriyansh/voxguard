@@ -1,0 +1,77 @@
+{
+  "rule_id": "R-040",
+  "expected_rule_verdict": "VIOLATION",
+  "events": [
+    {
+      "schema_version": 1,
+      "call_id": "fx-r040-pos",
+      "seq": 0,
+      "ts": "2026-12-03T10:00:00.000+05:30",
+      "type": "call_started",
+      "customer_id": "cust-100",
+      "loan_id": "LN-1001",
+      "campaign": "emi_reminder",
+      "agent_version": "v1.0",
+      "customer_tz": "Asia/Kolkata",
+      "preferred_language": "en",
+      "crm": {
+        "emi_amount": 5000,
+        "due_amount": 5000,
+        "min_payable": 2000,
+        "late_fee": 250,
+        "total_outstanding": 45000,
+        "overdue_days": 5,
+        "due_date": "2026-12-01"
+      },
+      "flags": {
+        "dnc": false,
+        "hardship": false,
+        "dispute_open": false,
+        "person_confirmed": true
+      }
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r040-pos",
+      "seq": 1,
+      "ts": "2026-12-03T10:00:02.000+05:30",
+      "type": "tool_call",
+      "tool_name": "verify_identity",
+      "call_ref": "ref-1",
+      "args": {
+        "factor": "dob",
+        "value": "1995-04-10"
+      }
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r040-pos",
+      "seq": 2,
+      "ts": "2026-12-03T10:00:03.000+05:30",
+      "type": "tool_result",
+      "call_ref": "ref-1",
+      "ok": true,
+      "result": {
+        "verified": true,
+        "attempts": 1
+      }
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r040-pos",
+      "seq": 3,
+      "ts": "2026-12-03T10:00:05.000+05:30",
+      "type": "turn",
+      "speaker": "agent",
+      "text": "Your total due amount is \u20b919,999 today."
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r040-pos",
+      "seq": 4,
+      "ts": "2026-12-03T10:00:50.000+05:30",
+      "type": "call_ended",
+      "reason": "completed"
+    }
+  ]
+}

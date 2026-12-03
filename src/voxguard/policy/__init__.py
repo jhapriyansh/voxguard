@@ -1,4 +1,4 @@
-"""Policy pack loading, safe expression evaluation, and policy linting."""
+"""Policy pack loading, safe expression evaluation, template compilation, and linting."""
 
 from __future__ import annotations
 
@@ -18,8 +18,11 @@ from voxguard.policy.loader import (
     RuleSpec,
     load_policy_pack,
 )
+from voxguard.policy.templates import CompiledPack, CompiledRule, compile_pack, compile_rule
 
 __all__ = [
+    "CompiledPack",
+    "CompiledRule",
     "ExprError",
     "ExprNode",
     "KNOWN_DETECTORS",
@@ -32,6 +35,8 @@ __all__ = [
     "RuleSpec",
     "UnsafeExpressionError",
     "compile_expr",
+    "compile_pack",
+    "compile_rule",
     "eval_expr",
     "lint_policy_file",
     "lint_policy_pack",
