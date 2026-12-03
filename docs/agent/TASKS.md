@@ -8,8 +8,8 @@ M1: Schema, validation, text primitives
 [x] T-010 (97b0647) Event schema and strict validation with dead-letter output (Spec 5.3, 5.4) plus unit tests for every poison case.
 [x] T-011 (4194c0e) Input adapters and autodetect (canonical, transcript, OpenAI-chat, Ultravox-style) with authored fixtures.
 [x] T-012 (bf583d5) Text normalization with offset maps (Spec 5.5) and property tests (idempotence of normalization, span mapping correctness).
-[~] T-013 (Antigravity CLI, 2026-12-03 19:36 IST) Amount extraction (Spec 5.6) with exhaustive and property tests.
-[ ] T-014 PII detectors, checksums, and redact() (Spec 5.7).
+[x] T-013 (aba1411) Amount extraction (Spec 5.6) with exhaustive and property tests.
+[~] T-014 (Antigravity CLI, 2026-12-03 19:51 IST) PII detectors, checksums, and redact() (Spec 5.7).
 [ ] T-015 Clock abstraction and time zone helpers (customer local time, calendar-day buckets) with tests across zones and DST-free India plus at least two other zones to prove generality.
 M2: Policy engine and oracle
 [ ] T-020 Safe expression language and policy loader, pack hashing, linter (Spec 5.8).
