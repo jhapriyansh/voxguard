@@ -37,4 +37,6 @@ Authoritative map of modules, documentation, and operational scripts in VoxGuard
 - `src/voxguard/schema/adapters/detect.py` — Format autodetection across canonical, transcript, OpenAI-chat, and Ultravox.
 - `src/voxguard/schema/adapters/formats.py` — Format converters emitting validated canonical events.
 - `src/voxguard/text/_homoglyphs.py` — Immutable homoglyph, punctuation, and leetspeak folding tables.
+- `src/voxguard/text/_number_words.py` — Immutable English/Hinglish number-word, currency, and context-cue vocabularies.
 - `src/voxguard/text/normalize.py` — Linear-time text normalization with per-character original offset maps.
+- `src/voxguard/text/numbers.py` — Deterministic monetary amount extractor with Indian/Western/word/Hinglish support.

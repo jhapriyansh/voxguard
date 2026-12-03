@@ -3,5 +3,6 @@
 from __future__ import annotations
 
 from voxguard.text.normalize import NormalizedText, normalize_text
+from voxguard.text.numbers import AmountMention, extract_amounts
 
-__all__ = ["NormalizedText", "normalize_text"]
+__all__ = ["AmountMention", "NormalizedText", "extract_amounts", "normalize_text"]
