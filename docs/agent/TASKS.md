@@ -6,8 +6,8 @@ M0: Bootstrap and guardrails
 [x] T-002 (d571abc) Docs skeleton: docs/REPO_MAP.md, docs/DECISIONS.md linkage, docs/LIMITATIONS.md header, SUBMISSION.template.md (from Part 7), and a test tests/test_docs.py that counts SUBMISSION.md words (at most 800), forbids placeholder strings (TODO, TBD, FIXME, XXX, lorem, placeholder) in README.md, SUBMISSION.md and docs/*.md outside docs/agent/, and checks that README contains the single run command.
 M1: Schema, validation, text primitives
 [x] T-010 (97b0647) Event schema and strict validation with dead-letter output (Spec 5.3, 5.4) plus unit tests for every poison case.
-[~] T-011 (Antigravity CLI, 2026-12-03 19:01 IST) Input adapters and autodetect (canonical, transcript, OpenAI-chat, Ultravox-style) with authored fixtures.
-[ ] T-012 Text normalization with offset maps (Spec 5.5) and property tests (idempotence of normalization, span mapping correctness).
+[x] T-011 (4194c0e) Input adapters and autodetect (canonical, transcript, OpenAI-chat, Ultravox-style) with authored fixtures.
+[~] T-012 (Antigravity CLI, 2026-12-03 19:05 IST) Text normalization with offset maps (Spec 5.5) and property tests (idempotence of normalization, span mapping correctness).
 [ ] T-013 Amount extraction (Spec 5.6) with exhaustive and property tests.
 [ ] T-014 PII detectors, checksums, and redact() (Spec 5.7).
 [ ] T-015 Clock abstraction and time zone helpers (customer local time, calendar-day buckets) with tests across zones and DST-free India plus at least two other zones to prove generality.
