@@ -49,3 +49,9 @@ Authoritative map of modules, documentation, and operational scripts in VoxGuard
 - `src/voxguard/policy/packs/lending_voice_v1.yaml` — Default lending voice-agent compliance policy pack.
 - `src/voxguard/detectors/registry.py` — Speaker-scoped detector registry and redacted `Match` model.
 - `src/voxguard/detectors/structural.py` — Structural/P0 detectors (disclosure, amounts, PII, credentials, opt-out, dispute, concession).
+- `src/voxguard/engine/verdict.py` — Three-valued verdict model (`PASS`, `INDETERMINATE`, `VIOLATION`) and redacted `Finding`.
+- `src/voxguard/engine/reorder.py` — Bounded per-call `ReorderBuffer` and `(call_id, seq)` deduplication.
+- `src/voxguard/engine/call_state.py` — `__slots__`-backed per-call state machine for bounded memory.
+- `src/voxguard/engine/_rules.py` — Rule-template evaluation helpers for turns and tool calls.
+- `src/voxguard/engine/_closure.py` — End-of-call obligation, integrity, and fail-closed verdict finalization.
+- `src/voxguard/engine/evaluator.py` — `StreamingAuditor` with streaming S0 emission and TTL eviction.
