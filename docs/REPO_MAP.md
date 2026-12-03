@@ -1,0 +1,31 @@
+# Repository Map
+
+Authoritative map of modules, documentation, and operational scripts in VoxGuard. Design choices and overrides are logged in [docs/agent/DECISIONS.md](agent/DECISIONS.md).
+
+## Top-Level Files
+- `pyproject.toml` — Build metadata, strict `mypy` and `ruff` config, `pytest` markers, coverage rules.
+- `Makefile` — Standard automation targets (`setup`, `doctor`, `verify`, `test`, `eval`, `bench`, `train`, `report`, `run`, `demo`, `handoff`, `freeze-check`).
+- `Dockerfile` & `.dockerignore` — Reproducible non-root Python 3.12 container image.
+- `requirements.lock` & `requirements-dev.lock` — Exact `==` pinned runtime and development dependencies.
+- `AGENTS.md` — Shared multi-agent operating protocol (with `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.github/copilot-instructions.md` pointing to it).
+
+## Documentation (`docs/`)
+- `docs/CHALLENGE_BRIEF.md` — Contest rules, required layout, and scoring rubric.
+- `docs/SPEC.md` — Authoritative technical specification.
+- `docs/REPO_MAP.md` — This module and file index.
+- `docs/LIMITATIONS.md` — Honest scope boundaries, assumptions, and failure modes.
+- `docs/SUBMISSION.template.md` — Deterministic template rendered into `SUBMISSION.md`.
+- `docs/agent/` — Live handoff logs (`TASKS.md`, `PROGRESS.md`, `SESSIONS.md`, `DECISIONS.md`, `AI_AUDIT_LOG.md`, `SUBMITTER.md`).
+
+## Scripts & Hooks
+- `scripts/doctor.sh` — Validates toolchain, configures `.githooks`, checks remote and deadline.
+- `scripts/verify.sh` — Runs `ruff`, `mypy --strict`, `policy-lint` (when pack exists), and quick `pytest`.
+- `scripts/deadline_guard.sh` — Blocks pushes after the hard deadline (`2026-12-06 17:00:00 IST`).
+- `scripts/handoff.sh` — Fast check + checkpoint commit + push for session handoff.
+- `scripts/session_start.sh` — Prints session orientation status.
+- `.githooks/pre-commit` & `.githooks/pre-push` — Enforces secret/size limits, formatting, deadline, and fast verification.
+
+## Source Package (`src/voxguard/`)
+- `src/voxguard/__init__.py` — Package version metadata (`__version__`).
+- `src/voxguard/__main__.py` — Module entry point (`python -m voxguard`).
+- `src/voxguard/cli.py` — Command-line interface with deterministic exit codes.
