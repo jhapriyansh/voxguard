@@ -1,11 +1,11 @@
 # PROGRESS
-Last updated: 2026-12-03 19:51 IST by Antigravity CLI (Gemini 4 Hydrogen)
+Last updated: 2026-12-03 19:56 IST by Antigravity CLI (Gemini 4 Hydrogen)
 
 ## CURRENT STATE
-T-013 complete (`aba1411`): deterministic monetary amount extractor (`src/voxguard/text/numbers.py`) supporting Indian/Western separators, currency markers, k/lakh/crore suffixes, English/Hinglish words, context cues, and date/phone/percent/ID exclusions (`make verify`: 46 passed, 1 skipped).
+T-014 complete (`0a7ad9d`): Luhn card (spaces/dashes/spoken digits), Verhoeff Aadhaar, PAN, phone, OTP readback, credential solicitation, and canonical `redact()` (`make verify`: 51 passed, 1 skipped).
 
 ## NEXT ACTION
-T-014: Implement `src/voxguard/text/pii.py` (Luhn-validated 13-19 digit cards including spaces/dashes/spoken digit sequences, Verhoeff-validated 12-digit Aadhaar, PAN, phone numbers, OTP/PIN/CVV solicitation phrasing, and single canonical `redact()` function for INV-11) + `tests/unit/test_pii.py`.
+T-015: Implement Clock abstraction (`Clock` protocol, `SystemClock`, `ManualClock`) and time-zone helpers (customer local time, permitted calling window checks, local calendar-day buckets, rolling 7-day window helpers) in `src/voxguard/schema/clock.py` (or `src/voxguard/timeutil.py`) + unit tests across `Asia/Kolkata`, `America/New_York` (DST), and `Europe/London` (DST) in `tests/unit/test_clock_tz.py`.
 
 ## KNOWN RED
 none
@@ -14,6 +14,7 @@ none
 Docker Desktop daemon is not running on host (`docker.sock` absent), so `docker build` / `make run` could not be executed yet; clean local venv install from `requirements.lock` passed.
 
 ## HISTORY (newest first)
+- 2026-12-03 19:56 IST | T-014 | 0a7ad9d | Luhn/Verhoeff PII detectors, credential solicitation detector, and canonical `redact()` green under `make verify`.
 - 2026-12-03 19:51 IST | T-013 | aba1411 | Monetary amount extractor with Indian/Western/word/Hinglish forms, negative exclusions, and Hypothesis round-trip tests green under `make verify`.
 - 2026-12-03 19:36 IST | T-012 | bf583d5 | Deterministic linear-time text normalization with offset maps and Hypothesis idempotence tests green under `make verify`.
 - 2026-12-03 19:05 IST | T-011 | 4194c0e | Input format autodetect and canonical/transcript/OpenAI/Ultravox adapters green under `make verify`.
