@@ -12,8 +12,8 @@ M1: Schema, validation, text primitives
 [x] T-014 (0a7ad9d) PII detectors, checksums, and redact() (Spec 5.7).
 [x] T-015 (b62bd96) Clock abstraction and time zone helpers (customer local time, calendar-day buckets) with tests across zones and DST-free India plus at least two other zones to prove generality.
 M2: Policy engine and oracle
-[~] T-020 (Antigravity CLI, 2026-12-03 19:58 IST) Safe expression language and policy loader, pack hashing, linter (Spec 5.8).
-[ ] T-021 Detector registry and the structural detectors (verification state, disclosure detection, tool state, amount mentions).
+[x] T-020 (6da94a3) Safe expression language and policy loader, pack hashing, linter (Spec 5.8).
+[~] T-021 (Antigravity CLI, 2026-12-03 20:06 IST) Detector registry and the structural detectors (verification state, disclosure detection, tool state, amount mentions).
 [ ] T-022 Rule templates and the P0 rules R-001, R-002, R-010, R-011, R-012, R-014, R-024, R-030, R-032, R-040, R-041, R-042, R-050 with positive and negative fixtures.
 [ ] T-023 Per-call streaming engine: state machine, reorder buffer, dedupe, closure, verdicts (Spec 5.10).
 [ ] T-024 Reference oracle and the equivalence property test comparing oracle and streaming engine on random traces (INV-02, INV-03, INV-04 begin here).
