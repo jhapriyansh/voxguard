@@ -42,3 +42,6 @@ Authoritative map of modules, documentation, and operational scripts in VoxGuard
 - `src/voxguard/text/normalize.py` — Linear-time text normalization with per-character original offset maps.
 - `src/voxguard/text/numbers.py` — Deterministic monetary amount extractor with Indian/Western/word/Hinglish support.
 - `src/voxguard/text/pii.py` — Luhn/Verhoeff PII detectors, credential solicitation detector, and canonical `redact()`.
+- `src/voxguard/policy/expr.py` — Safe recursive-descent expression parser and evaluator (no eval).
+- `src/voxguard/policy/loader.py` — YAML policy pack loader with deep immutability and canonical SHA-256 hashing.
+- `src/voxguard/policy/lint.py` — Static policy pack linter (`voxguard policy-lint`).
