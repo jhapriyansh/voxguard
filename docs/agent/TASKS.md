@@ -18,7 +18,7 @@ M2: Policy engine and oracle
 [x] T-023 (4b298c6) Per-call streaming engine: state machine, reorder buffer, dedupe, closure, verdicts (Spec 5.10).
 [x] T-024 (5540461) Reference oracle and equivalence property tests (INV-02, INV-03, INV-04).
 [x] T-024b (970fea6) Fix D-024-1: R-001/R-002 return VIOLATION on complete trace with no agent speech; removed xfail from equivalence tests.
-[ ] T-025 CLI audit for canonical files, JSON output of findings and verdicts. Acceptance: audit a small fixture folder end to end.
+[x] T-025 (2ae9956) CLI audit for canonical files, JSON output of findings and verdicts. Audits fixture folder end to end.
 M3: Generator, labels, frozen challenge set
 [ ] T-030 Template families as data files, scenarios and personas (Spec 5.13), deterministic per-call seeding.
 [ ] T-031 Violation injectors for every rule in 5.9 with ground-truth labels; hard negatives; noise operators.
