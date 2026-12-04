@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from types import MappingProxyType
 from typing import Any
@@ -57,4 +57,4 @@ class _OracleState:
     findings: tuple[Match, ...] = ()
 
     def with_changes(self, **changes: Any) -> _OracleState:
-        return _OracleState(**{**self.__dict__, **changes})
+        return replace(self, **changes)
