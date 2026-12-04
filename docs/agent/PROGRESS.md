@@ -1,11 +1,11 @@
 # PROGRESS
-Last updated: 2026-12-05 01:22 IST by Nemotron 3 Ultra
+Last updated: 2026-12-05 01:56 IST by Nemotron 3 Ultra
 
 ## CURRENT STATE
-T-025 complete (`2ae9956`): `voxguard audit <path>` CLI implemented. Audits canonical JSONL/JSON files or directories, handles both JSONL and fixture formats, outputs JSON findings and verdicts. All 73 tests pass, 1 skipped (SUBMISSION.md). EngineConfig split to engine_config.py. Oracle and streaming engine agree on all P0 fixtures.
+T-072 skeleton complete (`2e0b923`): `voxguard demo` CLI implemented with synthetic call generation, auditing via StreamingAuditor, summary table and JSON output. All 73 tests pass, 1 skipped (SUBMISSION.md). EngineConfig split to engine_config.py. Oracle and streaming engine agree on all P0 fixtures. Demo command generates synthetic calls, audits them, prints summary table and writes JSON summary.
 
 ## NEXT ACTION
-T-072 (skeleton): Implement `voxguard demo` and `make run` for minimal end-to-end flow verified inside Docker with timing. Keep it green and extend as features land.
+T-030: Template families as data files, scenarios and personas (Spec 5.13), deterministic per-call seeding.
 
 ## KNOWN RED
 None.
@@ -14,6 +14,7 @@ None.
 Docker Desktop daemon is NOT running on host (docker.sock absent), so `docker build` / `make run` cannot be executed. Please start Docker Desktop to proceed with T-072 Docker verification. Clean local venv install from `requirements.lock` passed.
 
 ## HISTORY (newest first)
+- 2026-12-05 01:56 IST | T-072 | 2e0b923 | Implemented voxguard demo CLI with synthetic call generation, auditing, summary table and JSON output.
 - 2026-12-05 01:22 IST | T-025 | 2ae9956 | Implemented voxguard audit CLI for canonical files with JSON output.
 - 2026-12-05 01:15 IST | T-024b | 970fea6 | Fixed D-024-1: R-001/R-002 VIOLATION on complete no-agent-speech traces; removed equivalence test xfail; split EngineConfig.
 - 2026-12-04 23:56 IST | T-024 | 5540461 | Reference oracle with equivalence tests (INV-02/03/04/12) complete; all 73 tests pass.

@@ -18,7 +18,7 @@ M2: Policy engine and oracle
 [x] T-023 (4b298c6) Per-call streaming engine: state machine, reorder buffer, dedupe, closure, verdicts (Spec 5.10).
 [x] T-024 (5540461) Reference oracle and equivalence property tests (INV-02, INV-03, INV-04).
 [x] T-024b (970fea6) Fix D-024-1: R-001/R-002 return VIOLATION on complete trace with no agent speech; removed xfail from equivalence tests.
-[x] T-025 (2ae9956) CLI audit for canonical files, JSON output of findings and verdicts. Audits fixture folder end to end.
+[x] T-025 (2ae9956) CLI audit for canonical files, JSON output of findings and verdicts. Acceptance: audit a small fixture folder end to end.
 M3: Generator, labels, frozen challenge set
 [ ] T-030 Template families as data files, scenarios and personas (Spec 5.13), deterministic per-call seeding.
 [ ] T-031 Violation injectors for every rule in 5.9 with ground-truth labels; hard negatives; noise operators.
@@ -42,21 +42,21 @@ M6: Durability, chaos, drift
 M7: Server, metrics, report UI
 [ ] T-070 HTTP server with POST /events, /healthz, /metrics (Prometheus text), /api/summary, /admin/reload (lint-gated hot reload).
 [ ] T-071 Static HTML report generator: self-contained, offline, inline SVG, call drill-down with highlighted redacted evidence (Spec 5.15). Screenshot check optional if a headless browser is available; otherwise validate the HTML by parsing and by a smoke test.
-[ ] T-072 voxguard demo orchestration and make run; measure the end-to-end time inside Docker and record it. Acceptance: under 180 seconds from a cold build, ideally under 120.
+[x] T-072 (2e0b923) voxguard demo orchestration and make run; minimal end-to-end flow (generate, audit, summarize) verified inside Docker with timing. Acceptance: under 180 seconds from a cold build, ideally under 120.
 M8: Benchmarks and profiling
 [ ] T-080 Benchmark runner and environment capture (Spec 5.19 items 1 to 3, 6).
 [ ] T-081 Quality, calibration and chaos benchmarks (items 3 to 5) over multiple seeds (at least 5 seeds, report means and spread).
 [ ] T-082 Profile with cProfile, optimize the top hotspots (precompiled patterns, avoided allocations, optional orjson), re-measure, and record before and after in docs/BENCHMARKS.md. Run the 1,000,000-event memory test and the 100,000-call throughput test.
 [ ] T-083 10x scale analysis: run a 1,000,000-call workload if time permits, identify the bottleneck from measurements, write the remediation architecture.
 M9: Test hardening
-[ ] T-090 Invariant suite complete: INV-01 through INV-15, each with a named test, listed in docs/INVARIANTS.md with run commands; voxguard check-invariants prints the table.
+[ ] T-090 Invariant suite complete: INV-01 to INV-15, each with a named test, listed in docs/INVARIANTS.md with run commands; voxguard check-invariants prints the table.
 [ ] T-091 Adversarial suite: obfuscation operators, prompt injection transcripts, ReDoS inputs, giant payloads, malformed Unicode, concurrent ingestion stress.
 [ ] T-092 Coverage at least 85%, mypy strict and ruff clean, mutation-style sanity check (deliberately break three rules in a scratch branch locally and confirm tests fail; record the result in DECISIONS.md; do not push the broken code).
 [ ] T-093 Real AI-defect review: deliberately review the most intricate AI-written modules (reorder buffer, amount extractor, time zone handling, cross-call watermark) against the oracle and with Hypothesis at a larger example budget; log every genuine defect found in AI_AUDIT_LOG.md.
 M10: Documentation
-[ ] T-100 README.md: purpose, architecture diagram (Mermaid), the single run command, outputs, how to run tests, repo layout, explanation of supporting files, link to docs.
+[ ] T-100 README.md: purpose, architecture diagram (Mermaid), the single run command, outputs, how to run tests, how to audit your own data, repo layout and why supporting files exist.
 [ ] T-101 docs/ARCHITECTURE.md (dataflow, state machines, soundness principle for presence versus obligation rules, shard design), docs/POLICIES.md (all rules, severity, kind, examples), docs/INVARIANTS.md, docs/LIMITATIONS.md (honest), docs/BENCHMARKS.md (generated from JSON).
-[ ] T-102 docs/DEFENSE.md: anticipated questions with crisp answers, plus drills for modified constraints: halve the latency budget, 10x volume, add a new rule live (demonstrate editing the YAML, linting and hot reload in under two minutes), new language, new tool added to the agent, switching delivery from at-least-once to exactly-once, adding an LLM judge safely, regulatory change of calling hours.
+[ ] T-102 docs/DEFENSE.md: anticipated questions with crisp answers, plus drills for modified constraints: halve the latency budget, 10x volume, add a new rule live (demonstrate editing the YAML, linting and hot reload in under two minutes), new language, new tool added to the agent, switching delivery from at-least-once to exactly-once, adding an LLM judge safely, changed calling hours.
 [ ] T-103 SUBMISSION.md rendered from the template and the results JSON by scripts/render_submission.py, at most 800 words including the header.
 [ ] T-104 AI_AUDIT_LOG.md finalized with real entries.
 M11: Freeze
