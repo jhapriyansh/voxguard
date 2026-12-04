@@ -1,11 +1,11 @@
 # PROGRESS
-Last updated: 2026-12-05 01:56 IST by Nemotron 3 Ultra
+Last updated: 2026-12-05 02:00 IST by Nemotron 3 Ultra
 
 ## CURRENT STATE
 T-072 skeleton complete (`2e0b923`): `voxguard demo` CLI implemented with synthetic call generation, auditing via StreamingAuditor, summary table and JSON output. All 73 tests pass, 1 skipped (SUBMISSION.md). EngineConfig split to engine_config.py. Oracle and streaming engine agree on all P0 fixtures. Demo command generates synthetic calls, audits them, prints summary table and writes JSON summary.
 
 ## NEXT ACTION
-T-030: Template families as data files, scenarios and personas (Spec 5.13), deterministic per-call seeding.
+T-030: Create gen/ module with template families as data files (f0-f5), scenarios, personas, deterministic per-call seeding from (master_seed, call_index). Create scenario graph, personas, template families f0-f5 (6+ paraphrases per intent per family, English + Hinglish).
 
 ## KNOWN RED
 None.
