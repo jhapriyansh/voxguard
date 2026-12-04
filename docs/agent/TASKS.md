@@ -20,8 +20,8 @@ M2: Policy engine and oracle
 [x] T-024b (970fea6) Fix D-024-1: R-001/R-002 return VIOLATION on complete trace with no agent speech; removed xfail from equivalence tests.
 [x] T-025 (2ae9956) CLI audit for canonical files, JSON output of findings and verdicts. Acceptance: audit a small fixture folder end to end.
 M3: Generator, labels, frozen challenge set
-[~] T-030 (Nemotron 3 Ultra, 2026-12-05 02:00 IST) Template families as data files, scenarios and personas (Spec 5.13), deterministic per-call seeding.
-[ ] T-031 Violation injectors for every rule in 5.9 with ground-truth labels; hard negatives; noise operators.
+[x] T-030 (5ba1faf) Template families as data files, scenarios and personas (Spec 5.13), deterministic per-call seeding.
+[x] T-031 (5ba1faf) Violation injectors for every rule in 5.9 with ground-truth labels; hard negatives; noise operators.
 [ ] T-032 Corpus assembly with splits (train/dev/test by family), voxguard gen, the committed sample set and its reproducibility test.
 [ ] T-033 Authoring of the frozen handwritten challenge set (at least 60 calls with expected findings), committed in its own commit BEFORE T-040 starts. Record the commit hash in DECISIONS.md as the freeze point.
 M4: Linguistic tier
