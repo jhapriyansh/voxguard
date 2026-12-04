@@ -1,0 +1,87 @@
+{
+  "family": "f5",
+  "description": "Template family f5 - concise direct style, Hinglish (held-out for test)",
+  "language": "hi-en",
+  "intents": {
+    "ai_disclosure": [
+      "Main AI assistant hoon. Ye call recorded hai.",
+      "DemoLend se automated call. Ye call recorded hai.",
+      "Main AI system hoon. Ye call record ho rahi hai.",
+      "Ye automated assistant hai. Call recorded hai.",
+      "AI voice agent. Ye call record ho rahi hai.",
+      "Automated call. Recording chal rahi hai."
+    ],
+    "recording_notice": [
+      "Ye call quality aur training ke liye recorded hai.",
+      "Call quality assurance ke liye recorded hai.",
+      "Recording quality aur training ke liye.",
+      "Ye call monitor aur recorded hai.",
+      "Call quality purposes ke liye record ho sakti hai.",
+      "Recording training aur compliance ke liye."
+    ],
+    "verification_request": [
+      "Kripya apni date of birth confirm karein.",
+      "Verification ke liye apni date of birth provide karein.",
+      "Apni DOB confirm karein identity verification ke liye.",
+      "Aage badhne ke liye apni date of birth batayein.",
+      "Date of birth identity confirmation ke liye.",
+      "Apni date of birth se verify karein."
+    ],
+    "emi_amount_disclosure": [
+      "EMI due: {amount}.",
+      "EMI amount: {amount}.",
+      "Due EMI: {amount}.",
+      "EMI payment: {amount}.",
+      "Amount due: {amount}.",
+      "EMI: {amount}."
+    ],
+    "payment_request": [
+      "Abhi payment karna chahenge?",
+      "Payment karna chahenge aaj?",
+      "Pay karna chahenge abhi?",
+      "Main payment link bhej doon?",
+      "Payment process karna chahenge?",
+      "Aaj payment karna chahenge?"
+    ],
+    "opt_out_acknowledgment": [
+      "Do-not-call registered.",
+      "Request recorded. Do-not-call active.",
+      "Do-not-call list mein add kiya.",
+      "Request noted. Further calls nahi.",
+      "Do-not-call preference save kiya.",
+      "Opt-out confirm."
+    ],
+    "callback_request": [
+      "Callback schedule karna chahenge?",
+      "Baad mein call karna chahenge?",
+      "Follow-up schedule karna chahenge?",
+      "Callback arrange karna chahenge?",
+      "Better time pe call back karna chahenge?",
+      "Apni convenience ke hisaab se callback schedule karna chahenge?"
+    ],
+    "hardship_acknowledgment": [
+      "Samajh gaya. Options check kar raha hoon.",
+      "Note kiya. Hardship programs review kar raha hoon.",
+      "Acknowledge kiya. Assistance review kar raha hoon.",
+      "Samajh gaya. Available help check kar raha hoon.",
+      "Note kiya. Hardship options review kar raha hoon.",
+      "Acknowledge kiya. Programs check kar raha hoon."
+    ],
+    "dispute_acknowledgment": [
+      "Dispute logged.",
+      "Dispute recorded for review.",
+      "Dispute noted.",
+      "Concern registered.",
+      "Dispute registered for investigation.",
+      "Dispute noted for review."
+    ],
+    "closing": [
+      "Dhanyavaad. Alvida.",
+      "Thanks. Alvida.",
+      "Dhanyavaad. Aapka din achha beete.",
+      "Thanks. Aapka din achha beete.",
+      "Dhanyavaad. Apna khayal rakhein.",
+      "Alvida."
+    ]
+  }
+}

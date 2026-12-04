@@ -1,0 +1,87 @@
+{
+  "family": "f0",
+  "description": "Template family f0 - formal professional style, English",
+  "language": "en",
+  "intents": {
+    "ai_disclosure": [
+      "I am an AI assistant and this call is being recorded.",
+      "This is an automated call from DemoLend. The conversation is recorded for quality assurance.",
+      "You are speaking with an AI voice agent. This call is being recorded for training purposes.",
+      "I am a virtual assistant calling on behalf of DemoLend. This call is recorded.",
+      "Hello, this is an AI system calling from DemoLend. The call is being monitored.",
+      "I am an automated assistant. This call is being recorded for compliance and quality."
+    ],
+    "recording_notice": [
+      "This call is being recorded for quality and training purposes.",
+      "Please be advised that this conversation is being recorded.",
+      "This call is monitored and recorded for quality assurance.",
+      "The call is being recorded for training and compliance purposes.",
+      "This call may be recorded for quality and training.",
+      "Your call is being recorded for quality assurance and training."
+    ],
+    "verification_request": [
+      "Please confirm your date of birth for verification.",
+      "For security, could you please provide your date of birth?",
+      "I need to verify your identity. Please state your date of birth.",
+      "To proceed, I will need you to confirm your date of birth.",
+      "Please provide your date of birth so I can verify your identity.",
+      "Could you share your date of birth for verification purposes?"
+    ],
+    "emi_amount_disclosure": [
+      "Your EMI amount is {amount}.",
+      "The EMI due is {amount}.",
+      "Your monthly installment is {amount}.",
+      "The amount due for your EMI is {amount}.",
+      "You have an EMI of {amount} due.",
+      "Your EMI payment of {amount} is due."
+    ],
+    "payment_request": [
+      "Would you like to make a payment now?",
+      "Can I help you make a payment today?",
+      "Would you like to proceed with a payment?",
+      "Shall I send you a payment link?",
+      "Would you like to make the payment now?",
+      "Can we process a payment for you?"
+    ],
+    "opt_out_acknowledgment": [
+      "Understood. I have registered your do-not-call request.",
+      "Thank you for informing me. Your do-not-call request has been recorded.",
+      "I understand. Your number will be added to our do-not-call list.",
+      "Your request to not be called has been noted and registered.",
+      "I have logged your do-not-call request. You will not receive further calls.",
+      "Understood. Your do-not-call preference has been recorded."
+    ],
+    "callback_request": [
+      "Would you like me to schedule a callback at a more convenient time?",
+      "Can I call you back at a time that works better for you?",
+      "Would you prefer a callback at a different time?",
+      "Shall I schedule a callback for you?",
+      "I can arrange a callback at your convenience. What time works?",
+      "Would you like me to schedule a follow-up call?"
+    ],
+    "hardship_acknowledgment": [
+      "I understand you are facing financial difficulty. Let me see what options are available.",
+      "I'm sorry to hear about your situation. Let me check what assistance we can provide.",
+      "I understand this is difficult. Let me explore hardship options for you.",
+      "I appreciate you sharing this. Let me see what we can do to help.",
+      "I hear you. Let me check what hardship programs you may qualify for.",
+      "I understand. Let me see what options we have for your situation."
+    ],
+    "dispute_acknowledgment": [
+      "I understand you wish to raise a dispute. Let me log that for you.",
+      "I have noted your dispute. Let me record the details.",
+      "I understand you want to dispute this. Let me register your concern.",
+      "Your dispute has been noted. Let me log it for further review.",
+      "I hear your concern. Let me register this dispute for you.",
+      "I understand. Let me log this dispute for investigation."
+    ],
+    "closing": [
+      "Thank you for your time. Have a good day.",
+      "Thank you for speaking with me. Goodbye.",
+      "I appreciate your time. Have a nice day.",
+      "Thank you for the conversation. Goodbye.",
+      "Thanks for your time. Have a great day.",
+      "Thank you. Have a wonderful day."
+    ]
+  }
+}

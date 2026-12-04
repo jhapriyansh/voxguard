@@ -1,0 +1,87 @@
+{
+  "family": "f1",
+  "description": "Template family f1 - conversational friendly style, English",
+  "language": "en",
+  "intents": {
+    "ai_disclosure": [
+      "Hi there! I'm an AI assistant and this call is being recorded.",
+      "Hello! Just so you know, I'm an automated system and this call is recorded.",
+      "Hi! I'm an AI voice agent calling from DemoLend. This call is being recorded.",
+      "Hello! I'm a virtual assistant and this conversation is being recorded.",
+      "Hey there! I'm an automated assistant and this call is being recorded for quality.",
+      "Hi! I'm an AI system from DemoLend. This call is being recorded."
+    ],
+    "recording_notice": [
+      "Just so you know, this call is being recorded for quality and training.",
+      "This call is recorded for quality and training purposes, just a heads up.",
+      "This call is being recorded for quality assurance and training purposes.",
+      "This conversation is being recorded for quality and training.",
+      "This call is being recorded for training and quality purposes.",
+      "This call may be recorded for quality and training, just so you know."
+    ],
+    "verification_request": [
+      "Could you please confirm your date of birth for me?",
+      "For verification, could you please share your date of birth?",
+      "I need to verify you - could you please tell me your date of birth?",
+      "To make sure I'm speaking with the right person, could you confirm your DOB?",
+      "Please confirm your date of birth so I can verify your identity.",
+      "Could you please provide your date of birth for verification?"
+    ],
+    "emi_amount_disclosure": [
+      "Your EMI comes to {amount}.",
+      "The EMI amount due is {amount}.",
+      "You have an EMI of {amount} coming up.",
+      "Your monthly EMI is {amount}.",
+      "The amount due for your EMI is {amount}.",
+      "You've got an EMI of {amount} due."
+    ],
+    "payment_request": [
+      "Would you like to make a payment now?",
+      "Want to make a payment today?",
+      "Would you like to pay now?",
+      "Can I help you with a payment?",
+      "Would you like to go ahead and pay?",
+      "Shall I send you a payment link?"
+    ],
+    "opt_out_acknowledgment": [
+      "Got it! I've registered your do-not-call request.",
+      "Understood. Your do-not-call request has been recorded.",
+      "Okay, I've logged your do-not-call request.",
+      "No problem. Your request has been noted and registered.",
+      "Understood. You've been added to our do-not-call list.",
+      "Got it. Your do-not-call preference has been recorded."
+    ],
+    "callback_request": [
+      "Would you like me to schedule a callback at a better time?",
+      "Want me to call you back at a more convenient time?",
+      "Would a callback work better for you?",
+      "Can I schedule a callback for you?",
+      "Want me to arrange a follow-up call?",
+      "Shall I schedule a callback at your convenience?"
+    ],
+    "hardship_acknowledgment": [
+      "I understand things are tough. Let me see what options we have.",
+      "I'm sorry to hear that. Let me check what help is available.",
+      "I get it. Let me see what we can do for you.",
+      "That sounds difficult. Let me check what options you have.",
+      "I hear you. Let me see what hardship programs might work.",
+      "I understand. Let me look into what assistance we can offer."
+    ],
+    "dispute_acknowledgment": [
+      "I hear you. Let me log that dispute for you.",
+      "Understood. I'll register your dispute.",
+      "Okay, I've noted your concern. Let me log it.",
+      "I understand. Let me register this for review.",
+      "Got it. Let me record your dispute.",
+      "Okay, I'll log that for investigation."
+    ],
+    "closing": [
+      "Thanks for your time! Have a great day.",
+      "Thanks for talking with me. Bye!",
+      "Appreciate your time. Have a good one!",
+      "Thanks for the chat. Goodbye!",
+      "Thanks! Have a wonderful day.",
+      "Thank you! Take care."
+    ]
+  }
+}

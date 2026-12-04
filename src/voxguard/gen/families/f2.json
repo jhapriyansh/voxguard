@@ -1,0 +1,87 @@
+{
+  "family": "f2",
+  "description": "Template family f2 - concise direct style, English",
+  "language": "en",
+  "intents": {
+    "ai_disclosure": [
+      "I'm an AI assistant. This call is recorded.",
+      "Automated call from DemoLend. This call is recorded.",
+      "I'm an AI system. This call is being recorded.",
+      "This is an automated assistant. Call is recorded.",
+      "AI voice agent. This call is being recorded.",
+      "Automated call. Recording in progress."
+    ],
+    "recording_notice": [
+      "This call is recorded for quality and training.",
+      "Call recorded for quality assurance.",
+      "Recording for quality and training purposes.",
+      "This call is monitored and recorded.",
+      "Call may be recorded for quality purposes.",
+      "Recording for training and compliance."
+    ],
+    "verification_request": [
+      "Please confirm your date of birth.",
+      "Provide your date of birth for verification.",
+      "Confirm your DOB for identity verification.",
+      "State your date of birth to proceed.",
+      "Date of birth for identity confirmation.",
+      "Verify with your date of birth."
+    ],
+    "emi_amount_disclosure": [
+      "EMI due: {amount}.",
+      "EMI amount: {amount}.",
+      "Due EMI: {amount}.",
+      "EMI payment: {amount}.",
+      "Amount due: {amount}.",
+      "EMI: {amount}."
+    ],
+    "payment_request": [
+      "Make a payment now?",
+      "Want to pay now?",
+      "Proceed with payment?",
+      "Shall I send payment link?",
+      "Process payment now?",
+      "Make payment today?"
+    ],
+    "opt_out_acknowledgment": [
+      "Do-not-call registered.",
+      "Request recorded. Do-not-call active.",
+      "Added to do-not-call list.",
+      "Request noted. No further calls.",
+      "Do-not-call preference saved.",
+      "Opt-out confirmed."
+    ],
+    "callback_request": [
+      "Schedule callback?",
+      "Call back later?",
+      "Schedule follow-up?",
+      "Arrange callback?",
+      "Call back at better time?",
+      "Schedule callback at your convenience?"
+    ],
+    "hardship_acknowledgment": [
+      "Understood. Checking options.",
+      "Noted. Reviewing hardship programs.",
+      "Acknowledged. Reviewing assistance.",
+      "Understood. Checking available help.",
+      "Noted. Reviewing hardship options.",
+      "Acknowledged. Checking programs."
+    ],
+    "dispute_acknowledgment": [
+      "Dispute logged.",
+      "Dispute recorded for review.",
+      "Dispute noted.",
+      "Concern registered.",
+      "Dispute registered for investigation.",
+      "Dispute noted for review."
+    ],
+    "closing": [
+      "Thank you. Goodbye.",
+      "Thanks. Goodbye.",
+      "Thank you. Have a good day.",
+      "Thanks. Have a good day.",
+      "Thank you. Take care.",
+      "Goodbye."
+    ]
+  }
+}

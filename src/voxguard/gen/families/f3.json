@@ -1,0 +1,87 @@
+{
+  "family": "f3",
+  "description": "Template family f3 - formal professional style, Hinglish (Hindi + English)",
+  "language": "hi-en",
+  "intents": {
+    "ai_disclosure": [
+      "Main AI assistant hoon aur ye call record ho rahi hai.",
+      "Ye DemoLend se automated call hai. Ye conversation record ki ja rahi hai quality ke liye.",
+      "Main AI voice agent hoon DemoLend ki taraf se. Ye call record ho rahi hai.",
+      "Main virtual assistant hoon. Ye conversation record ho rahi hai training ke liye.",
+      "Main automated assistant hoon. Ye call record ho rahi hai compliance ke liye.",
+      "Main AI system hoon DemoLend se. Ye call monitor ho rahi hai."
+    ],
+    "recording_notice": [
+      "Ye call quality aur training ke liye record ho rahi hai.",
+      "Please note, ye conversation record ho rahi hai.",
+      "Ye call quality assurance aur training ke liye monitor aur record ho rahi hai.",
+      "Ye call training aur compliance ke liye record ho rahi hai.",
+      "Ye call quality aur training ke liye record ki ja sakti hai.",
+      "Ye call record ho rahi hai quality assurance aur training ke liye."
+    ],
+    "verification_request": [
+      "Kripya apni date of birth confirm karein verification ke liye.",
+      "Security ke liye, kya aap apni date of birth provide kar sakte hain?",
+      "Mujhe aapki identity verify karni hai. Please apni date of birth batayein.",
+      "Aage badhne ke liye, mujhe aapki date of birth confirm karni hogi.",
+      "Please apni date of birth provide karein taaki main aapki identity verify kar sakoon.",
+      "Verification ke liye kya aap apni date of birth share kar sakte hain?"
+    ],
+    "emi_amount_disclosure": [
+      "Aapka EMI amount {amount} hai.",
+      "EMI due amount {amount} hai.",
+      "Aapka monthly installment {amount} hai.",
+      "EMI ke liye due amount {amount} hai.",
+      "Aapka EMI {amount} due hai.",
+      "Aapka EMI payment {amount} due hai."
+    ],
+    "payment_request": [
+      "Kya aap abhi payment karna chahenge?",
+      "Kya main aapko payment karne mein help kar sakta hoon?",
+      "Kya aap payment proceed karna chahenge?",
+      "Kya main aapko payment link bhej doon?",
+      "Kya aap abhi payment karna chahenge?",
+      "Kya hum aapka payment process kar sakte hain?"
+    ],
+    "opt_out_acknowledgment": [
+      "Samajh gaya. Maine aapka do-not-call request register kar diya hai.",
+      "Thank you for informing me. Aapka do-not-call request record ho gaya hai.",
+      "Main samajhta hoon. Aapka number humare do-not-call list mein add kar diya gaya hai.",
+      "Aapka request ki hum call na karein, note kar liya gaya hai aur register kar diya gaya hai.",
+      "Maine aapka do-not-call request log kar diya hai. Aapko aage calls nahi aayengi.",
+      "Samajh gaya. Aapki do-not-call preference record ho gayi hai."
+    ],
+    "callback_request": [
+      "Kya aap chahenge ki main aapko baad mein call karoon jab aapke liye convenient ho?",
+      "Kya main aapko waapas call kar sakta hoon jab aapko time ho?",
+      "Kya aap callback prefer karenge?",
+      "Kya main aapke liye callback schedule kar doon?",
+      "Main aapki convenience ke hisaab se follow-up call arrange kar sakta hoon. Kaunsa time kaam karega?",
+      "Kya aap chahenge ki main follow-up call schedule kar doon?"
+    ],
+    "hardship_acknowledgment": [
+      "Main samajhta hoon aap financial difficulty face kar rahe hain. Chaliye dekhte hain kaunse options available hain.",
+      "Mujhe dukh hai ye sunkar. Chaliye check karte hain hum kaise help kar sakte hain.",
+      "Main samajhta hoon ye mushkil hai. Chaliye dekhte hain hum aapke liye kya kar sakte hain.",
+      "Main aapki baat samajhta hoon. Chaliye dekhte hain hum aapke liye kya kar sakte hain.",
+      "Main aapki baat samajh raha hoon. Chaliye dekhte hain kaunse hardship programs aapke liye qualify karte hain.",
+      "Main samajhta hoon. Chaliye dekhte hain aapki situation ke liye hum kaunse options hain."
+    ],
+    "dispute_acknowledgment": [
+      "Main samajhta hoon aap dispute raise karna chahte hain. Chaliye main usse log kar deta hoon.",
+      "Maine aapka dispute note kar liya. Chaliye details record karte hain.",
+      "Main samajhta hoon aap isse dispute karna chahte hain. Chaliye main aapki concern register kar deta hoon.",
+      "Aapka dispute note kar liya gaya. Chaliye main ise further review ke liye log kar deta hoon.",
+      "Main aapki concern samajhta hoon. Chaliye main ye dispute aapke liye register kar deta hoon.",
+      "Main samajhta hoon. Chaliye main ye dispute log kar deta hoon investigation ke liye."
+    ],
+    "closing": [
+      "Aapke time ke liye dhanyavaad. Aapka din shubh ho.",
+      "Aapke saath baat karke achha laga. Alvida.",
+      "Aapke time ke liye dhanyavaad. Aapka din achha beete.",
+      "Baat karne ke liye dhanyavaad. Alvida.",
+      "Aapke time ke liye thanks. Aapka din bahut achha ho.",
+      "Dhanyavaad. Aapka din shubh ho."
+    ]
+  }
+}
