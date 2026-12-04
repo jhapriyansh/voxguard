@@ -250,6 +250,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="Output file path for JSON results (default: stdout).",
     )
 
+    from voxguard.cli_demo import add_demo_parser as _add_demo_parser
+
+    _add_demo_parser(subparsers)
+
     return parser
 
 
@@ -261,6 +265,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_policy_lint(args)
     if args.command == "audit":
         return _run_audit(args)
+    if args.command == "demo":
+        from voxguard.cli_demo import run_demo
+
+        return run_demo(args)
     if args.command is None:
         parser.print_help()
     return EXIT_OK

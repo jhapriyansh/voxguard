@@ -11,7 +11,7 @@ T-072 (skeleton): Implement `voxguard demo` and `make run` for minimal end-to-en
 None.
 
 ## BLOCKERS FOR THE HUMAN
-Docker Desktop daemon is running (verified). No blockers.
+Docker Desktop daemon is NOT running on host (docker.sock absent), so `docker build` / `make run` cannot be executed. Please start Docker Desktop to proceed with T-072 Docker verification. Clean local venv install from `requirements.lock` passed.
 
 ## HISTORY (newest first)
 - 2026-12-05 01:22 IST | T-025 | 2ae9956 | Implemented voxguard audit CLI for canonical files with JSON output.
