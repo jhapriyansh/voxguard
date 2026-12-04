@@ -1,20 +1,22 @@
 # PROGRESS
-Last updated: 2026-12-04 18:43 IST by Nemotron 3 Ultra
+Last updated: 2026-12-04 19:15 IST by Nemotron 3 Ultra
 
 ## CURRENT STATE
 T-023 complete (`4b298c6`): per-call streaming engine (`StreamingAuditor`, `ReorderBuffer`, `__slots__` `CallState`, `CallVerdict`) passing all 26 P0 rule fixtures, streaming S0 emission, dedupe/conflict detection, and TTL eviction (`make verify`: 68 passed, 1 skipped).
 T-024 step 1 complete (`4345f15`): `oracle_lexicon.py` with 14 compiled regex patterns for all P0 rule detectors.
+T-024 step 2 complete (`93dfc9f`): reference oracle implementation split across 7 modules (`oracle.py`, `oracle_state.py`, `oracle_detectors.py`, `oracle_expr.py`, `oracle_rules.py`, `oracle_evaluator.py`, `oracle_lexicon.py`). Replaces `eval()` with safe `ExprParser`. All functional tests pass (67 tests). Code hygiene 400-line module limit and 60-line function limit need further splitting of `oracle_rules.py` (769 lines) and `_first_pass` function (122 lines).
 
 ## NEXT ACTION
-T-024 step 2: Implement whole-transcript reference oracle (`src/voxguard/engine/oracle.py`) using `oracle_lexicon.py` patterns to produce findings and verdicts deterministically from a complete call transcript.
+T-024 step 3: Split `oracle_rules.py` into smaller modules to meet 400-line limit, and split `_first_pass` function in `oracle_evaluator.py` to meet 60-line function limit. Then add Hypothesis equivalence tests comparing oracle vs streaming engine (`tests/invariants/test_oracle_equivalence.py`).
 
 ## KNOWN RED
-none
+Code hygiene: `oracle_rules.py` (769 lines) exceeds 400-line limit; `_first_pass` function (122 lines) exceeds 60-line limit.
 
 ## BLOCKERS FOR THE HUMAN
 Docker Desktop daemon is not running on host (`docker.sock` absent), so `docker build` / `make run` could not be executed yet; clean local venv install from `requirements.lock` passed.
 
 ## HISTORY (newest first)
+- 2026-12-04 19:15 IST | T-024-2 | 93dfc9f | Reference oracle implementation across 7 modules, eval() replaced with safe ExprParser.
 - 2026-12-04 18:43 IST | T-024-1 | 4345f15 | oracle_lexicon.py with 14 compiled regex patterns for reference oracle.
 - 2026-12-04 01:02 IST | T-023 | 4b298c6 | Per-call streaming engine, reorder buffer, dedupe, TTL eviction, and all 26 P0 rule fixture checks green under `make verify`.
 - 2026-12-04 00:54 IST | T-022 | 914f261 | Compiled rule templates, default 13-rule P0 pack (`lending_voice_v1.yaml`), and 26 rule fixtures green under `make verify`.
