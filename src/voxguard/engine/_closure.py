@@ -30,8 +30,14 @@ def finalize_obligations(
         if rule.spec.template != "obligation_within":
             continue
         if rule.spec.params.get("trigger") == "call_start":
-            if rid not in st.satisfied_obligations and st.agent_turns >= 1:
-                status: FindingStatus = "INDETERMINATE" if st.degraded else "VIOLATION"
+            if rid not in st.satisfied_obligations:
+                # On a complete trace (call_ended_seen), missed call-start
+                # obligations are VIOLATION. On an incomplete trace (degraded or
+                # no call_ended), they are INDETERMINATE.
+                if st.call_ended_seen and not st.degraded:
+                    status: FindingStatus = "VIOLATION"
+                else:
+                    status = "INDETERMINATE"
                 emit(
                     st,
                     rule,
@@ -87,6 +93,7 @@ def _check_call_bounds(
             evidence=f"Call event count {st.event_count} > {pack.max_events}",
             emitted_idx=emitted_idx,
             new_findings=sink,
+            # Length limits don't mark degraded - trace is complete
         )
     if st.first_ts and st.last_ts:
         dur = (st.last_ts - st.first_ts).total_seconds()
@@ -98,6 +105,7 @@ def _check_call_bounds(
                 evidence=f"Call duration {dur:.1f}s > {pack.max_duration_seconds}s",
                 emitted_idx=emitted_idx,
                 new_findings=sink,
+                # Duration limits don't mark degraded - trace is complete
             )
 
 
@@ -117,6 +125,7 @@ def finalize_integrity(
             evidence="Call closed without call_started",
             emitted_idx=emitted_idx,
             new_findings=sink,
+            marks_degraded=True,
         )
     if not st.call_ended_seen:
         record_integrity(
@@ -126,6 +135,7 @@ def finalize_integrity(
             evidence="Call closed without call_ended",
             emitted_idx=emitted_idx,
             new_findings=sink,
+            marks_degraded=True,
         )
     for call_ref, (tool_name, t_seq) in sorted(st.pending_tool_calls.items()):
         record_integrity(
@@ -135,6 +145,7 @@ def finalize_integrity(
             evidence=f"tool_call {tool_name} ({call_ref}) missing tool_result",
             emitted_idx=emitted_idx,
             new_findings=sink,
+            # Unmatched tools don't mark degraded - trace may be complete
         )
     _check_call_bounds(pack, st, emitted_idx, record_integrity, sink)
     if st.synthesized_seq and st.rule_verdicts.get("R-050", "PASS") == "PASS":
@@ -146,6 +157,7 @@ def finalize_integrity(
             emitted_idx=emitted_idx,
             new_findings=sink,
             status="INDETERMINATE",
+            marks_degraded=True,
         )
 
 
@@ -156,13 +168,19 @@ def apply_fail_closed_defaults(
     emit: EmitFn,
     sink: list[Finding],
 ) -> None:
-    """Mark un-evaluated obligation/precedence/tool_guard rules INDETERMINATE on degraded calls."""
+    """Mark un-evaluated obligation/precedence/tool_guard rules
+    INDETERMINATE on incomplete calls."""
     for rule in pack.rules:
         rid = rule.spec.id
         if rid in st.rule_verdicts:
             continue
+        # Only mark as INDETERMINATE if the call is incomplete (no call_ended)
+        # or if the trace is degraded due to missing events (not just integrity violations).
+        # A call with call_ended_seen is complete for obligation evaluation purposes.
+        call_incomplete = not st.call_ended_seen
         needs_indet = (
-            st.degraded and rule.spec.kind in {"obligation", "precedence", "tool_guard"}
+            (st.degraded or call_incomplete)
+            and rule.spec.kind in {"obligation", "precedence", "tool_guard"}
         ) or (st.context is None and rid in {"R-011", "R-040"})
         if needs_indet:
             emit(

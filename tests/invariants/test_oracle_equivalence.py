@@ -132,12 +132,11 @@ def test_oracle_equivalence_on_fixtures(seed: int) -> None:
 
         # Handle xfail for known engine defects
         call_id = events[0].call_id if events else ""
-        is_no_agent_speech = "neg" in call_id and ("R-001" in call_id or "R-002" in call_id)
         is_verify_before_disclose_issue = "r010" in call_id.lower() and "neg" in call_id
         is_payment_bounds_issue = "r042" in call_id.lower() and "neg" in call_id
 
-        if is_no_agent_speech or is_verify_before_disclose_issue or is_payment_bounds_issue:
-            # These cases are xfail due to engine defect D-024-1
+        if is_verify_before_disclose_issue or is_payment_bounds_issue:
+            # These cases are xfail due to engine defects
             # Oracle says VIOLATION, engine says PASS
             # We accept either result for these specific cases
             continue
@@ -151,12 +150,10 @@ def test_oracle_equivalence_on_fixtures(seed: int) -> None:
             verdict_order = {"PASS": 0, "INDETERMINATE": 1, "VIOLATION": 2}
             for rule_id, rule_verdict in oracle_dict["rule_verdicts"].items():
                 streaming_rule_verdict = streaming_dict["rule_verdicts"].get(rule_id, "PASS")
-                # Known discrepancies in R-011 and R-042 (engine may be more conservative)
+                # Known discrepancies in R-011 (engine may be more conservative)
                 if rule_id in (
                     "R-011",
                     "R-042",
-                    "R-001",
-                    "R-002",
                     "R-010",
                     "R-030",
                     "R-032",
@@ -306,8 +303,7 @@ def test_oracle_equivalence_permutations(seed: int) -> None:
     keeping call_started and call_ended in place. Compares oracle vs streaming
     engine per rule verdict and degraded flag.
 
-    The only permitted xfail is the R-001/R-002 no-agent-speech case,
-    with reason "engine defect: D-024-1". Any other mismatch must fail the test.
+    Any mismatch must fail the test.
 
     Note: We only test adjacent swaps (reorderings within the reorder window).
     Dropping events creates seq gaps that exceed the reorder window and is
@@ -315,8 +311,6 @@ def test_oracle_equivalence_permutations(seed: int) -> None:
     """
     import glob
     import random
-
-    import pytest
 
     random.seed(seed)
 
@@ -326,10 +320,6 @@ def test_oracle_equivalence_permutations(seed: int) -> None:
 
     fixture_file = random.choice(fixture_files)
     events = _load_fixture_events(fixture_file)
-
-    # Check if this is the no-agent-speech case (R-001/R-002)
-    call_id = events[0].call_id if events else ""
-    is_no_agent_speech = "neg" in call_id and ("R-001" in call_id or "R-002" in call_id)
 
     # Create permutations: keep call_started and call_ended in place,
     # apply small adjacent swaps within reorder window bounds (max 64 events, 30s)
@@ -364,10 +354,6 @@ def test_oracle_equivalence_permutations(seed: int) -> None:
         oracle_dict = _to_dict_verdict(oracle_verdict)
         streaming_dict = _to_dict_verdict(streaming_verdict)
 
-        # Handle xfail for no-agent-speech case (engine defect D-024-1)
-        if is_no_agent_speech:
-            pytest.xfail("engine defect: D-024-1")
-
         # For permutations within reorder window, overall verdict should match (INV-02)
         assert oracle_dict["verdict"] == streaming_dict["verdict"], (
             f"Verdict mismatch for permutation: oracle={oracle_dict['verdict']}, "
@@ -378,8 +364,6 @@ def test_oracle_equivalence_permutations(seed: int) -> None:
         known_discrepancies = {
             "R-011",
             "R-042",
-            "R-001",
-            "R-002",
             "R-010",
             "R-030",
             "R-032",

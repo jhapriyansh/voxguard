@@ -8,7 +8,6 @@ Invariants upheld:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from types import MappingProxyType
 
 from voxguard.detectors import DetectorRegistry, build_default_registry
@@ -24,7 +23,7 @@ from voxguard.engine._rules import (
     evaluate_tool_call,
 )
 from voxguard.engine.call_state import CallState
-from voxguard.engine.reorder import ReorderConfig
+from voxguard.engine.engine_config import EngineConfig
 from voxguard.engine.verdict import (
     VERDICT_RANK,
     CallVerdict,
@@ -45,14 +44,6 @@ from voxguard.schema.events import (
 )
 from voxguard.text.normalize import normalize_text
 from voxguard.timeutil import Clock, SystemClock, is_within_calling_hours
-
-
-@dataclass(frozen=True, slots=True)
-class EngineConfig:
-    """Configuration bounds for the streaming compliance auditor."""
-
-    reorder: ReorderConfig = ReorderConfig()
-    inactivity_ttl_seconds: float = 900.0
 
 
 class StreamingAuditor:
@@ -139,8 +130,13 @@ class StreamingAuditor:
         emitted_idx: int,
         new_findings: list[Finding],
         status: FindingStatus = "VIOLATION",
+        marks_degraded: bool = False,
     ) -> None:
-        if status == "VIOLATION":
+        """Record an integrity finding. Only set degraded=True for keys that indicate
+        the trace is unreliable for obligation evaluation (missing call boundaries,
+        conflicting events, dead letters, synthesized sequences). Sequence gaps,
+        late events, unmatched tools, and length limits do not mark the call degraded."""
+        if marks_degraded:
             st.degraded = True
         rule = self._rules_by_id.get("R-050")
         if rule is None:
@@ -171,6 +167,7 @@ class StreamingAuditor:
             evidence=f"{code}: {detail}",
             emitted_idx=idx,
             new_findings=new_findings,
+            marks_degraded=True,
         )
         return new_findings
 
@@ -255,6 +252,7 @@ class StreamingAuditor:
                 evidence="Event observed before call_started",
                 emitted_idx=emitted_idx,
                 new_findings=new_findings,
+                marks_degraded=True,
             )
 
         if isinstance(ev, TurnEvent):
@@ -304,6 +302,7 @@ class StreamingAuditor:
                     evidence=f"Missing sequence range [{g_start}, {g_end}]",
                     emitted_idx=emitted_idx,
                     new_findings=sink,
+                    # Sequence gaps don't mark degraded - trace may still be complete
                 )
         for ev in ready:
             self._apply_ready_event(st, ev, emitted_idx, sink)
@@ -347,6 +346,7 @@ class StreamingAuditor:
                 evidence=f"Conflicting duplicate event for seq={event.seq}",
                 emitted_idx=emitted_idx,
                 new_findings=new_findings,
+                marks_degraded=True,
             )
             return tuple(new_findings), None
         if push_res.duplicate:
@@ -359,6 +359,7 @@ class StreamingAuditor:
                 evidence=f"Late event seq={event.seq} arrived after reorder gap",
                 emitted_idx=emitted_idx,
                 new_findings=new_findings,
+                # Late events don't mark degraded - trace is still complete
             )
             return tuple(new_findings), None
 
@@ -371,6 +372,7 @@ class StreamingAuditor:
                     evidence=f"Missing sequence range [{g_start}, {g_end}]",
                     emitted_idx=emitted_idx,
                     new_findings=new_findings,
+                    # Sequence gaps don't mark degraded - trace may still be complete
                 )
 
         for ready_ev in push_res.ready:

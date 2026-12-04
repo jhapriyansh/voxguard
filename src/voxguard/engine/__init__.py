@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from voxguard.engine.evaluator import EngineConfig, StreamingAuditor
+from voxguard.engine.engine_config import EngineConfig
+from voxguard.engine.evaluator import StreamingAuditor
 from voxguard.engine.oracle import evaluate_oracle
 from voxguard.engine.reorder import ReorderBuffer, ReorderConfig
 from voxguard.engine.verdict import CallVerdict, Finding, VerdictStatus, worst_verdict
