@@ -1,21 +1,21 @@
 # PROGRESS
-Last updated: 2026-12-04 19:15 IST by Nemotron 3 Ultra
+Last updated: 2026-12-05 01:15 IST by Nemotron 3 Ultra
 
 ## CURRENT STATE
-T-023 complete (`4b298c6`): per-call streaming engine (`StreamingAuditor`, `ReorderBuffer`, `__slots__` `CallState`, `CallVerdict`) passing all 26 P0 rule fixtures, streaming S0 emission, dedupe/conflict detection, and TTL eviction (`make verify`: 68 passed, 1 skipped).
-T-024 step 1 complete (`4345f15`): `oracle_lexicon.py` with 14 compiled regex patterns for all P0 rule detectors.
-T-024 step 2 complete (`93dfc9f`): reference oracle implementation split across 7 modules (`oracle.py`, `oracle_state.py`, `oracle_detectors.py`, `oracle_expr.py`, `oracle_rules.py`, `oracle_evaluator.py`, `oracle_lexicon.py`). Replaces `eval()` with safe `ExprParser`. All functional tests pass (67 tests). Code hygiene 400-line module limit and 60-line function limit need further splitting of `oracle_rules.py` (769 lines) and `_first_pass` function (122 lines).
+T-024b complete (`970fea6`): Fixed D-024-1 in streaming engine — R-001 and R-002 now return VIOLATION on complete traces with no agent speech. Removed xfail from equivalence tests. Oracle and streaming engine now agree on all P0 fixtures. All 73 tests pass, 1 skipped (SUBMISSION.md). EngineConfig split to engine_config.py to meet 400-line module limit.
 
 ## NEXT ACTION
-T-024 step 3: Split `oracle_rules.py` into smaller modules to meet 400-line limit, and split `_first_pass` function in `oracle_evaluator.py` to meet 60-line function limit. Then add Hypothesis equivalence tests comparing oracle vs streaming engine (`tests/invariants/test_oracle_equivalence.py`).
+T-025: Implement `voxguard audit <path>` CLI for canonical files with JSON output of findings and verdicts. Audit a small fixture folder end to end.
 
 ## KNOWN RED
-Code hygiene: `oracle_rules.py` (769 lines) exceeds 400-line limit; `_first_pass` function (122 lines) exceeds 60-line limit.
+None.
 
 ## BLOCKERS FOR THE HUMAN
-Docker Desktop daemon is not running on host (`docker.sock` absent), so `docker build` / `make run` could not be executed yet; clean local venv install from `requirements.lock` passed.
+Docker Desktop daemon is running (verified). No blockers.
 
 ## HISTORY (newest first)
+- 2026-12-05 01:15 IST | T-024b | 970fea6 | Fixed D-024-1: R-001/R-002 VIOLATION on complete no-agent-speech traces; removed equivalence test xfail; split EngineConfig.
+- 2026-12-04 23:56 IST | T-024 | 5540461 | Reference oracle with equivalence tests (INV-02/03/04/12) complete; all 73 tests pass.
 - 2026-12-04 19:15 IST | T-024-2 | 93dfc9f | Reference oracle implementation across 7 modules, eval() replaced with safe ExprParser.
 - 2026-12-04 18:43 IST | T-024-1 | 4345f15 | oracle_lexicon.py with 14 compiled regex patterns for reference oracle.
 - 2026-12-04 01:02 IST | T-023 | 4b298c6 | Per-call streaming engine, reorder buffer, dedupe, TTL eviction, and all 26 P0 rule fixture checks green under `make verify`.

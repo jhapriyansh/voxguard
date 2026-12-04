@@ -16,7 +16,8 @@ M2: Policy engine and oracle
 [x] T-021 (0d98dc7) Detector registry and the structural detectors (verification state, disclosure detection, tool state, amount mentions).
 [x] T-022 (914f261) Rule templates and the P0 rules R-001, R-002, R-010, R-011, R-012, R-014, R-024, R-030, R-032, R-040, R-041, R-042, R-050 with positive and negative fixtures.
 [x] T-023 (4b298c6) Per-call streaming engine: state machine, reorder buffer, dedupe, closure, verdicts (Spec 5.10).
-[~] T-024 (Antigravity CLI, 2026-12-04 01:02 IST) Reference oracle and the equivalence property test comparing oracle and streaming engine on random traces (INV-02, INV-03, INV-04 begin here).
+[x] T-024 (5540461) Reference oracle and equivalence property tests (INV-02, INV-03, INV-04).
+[x] T-024b (970fea6) Fix D-024-1: R-001/R-002 return VIOLATION on complete trace with no agent speech; removed xfail from equivalence tests.
 [ ] T-025 CLI audit for canonical files, JSON output of findings and verdicts. Acceptance: audit a small fixture folder end to end.
 M3: Generator, labels, frozen challenge set
 [ ] T-030 Template families as data files, scenarios and personas (Spec 5.13), deterministic per-call seeding.
