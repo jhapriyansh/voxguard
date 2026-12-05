@@ -23,6 +23,7 @@ from voxguard.engine._rules import (
 )
 from voxguard.engine.call_state import CallState
 from voxguard.engine.engine_config import EngineConfig
+from voxguard.engine.handlers.call_started import handle_call_started
 from voxguard.engine.rules.customer import evaluate_customer_rules, evaluate_customer_turn
 from voxguard.engine.verdict import (
     VERDICT_RANK,
@@ -32,7 +33,6 @@ from voxguard.engine.verdict import (
     worst_verdict,
 )
 from voxguard.policy.templates import CompiledPack, CompiledRule
-from voxguard.schema.context import CallContext
 from voxguard.schema.events import (
     CallEndedEvent,
     CallStartedEvent,
@@ -43,7 +43,7 @@ from voxguard.schema.events import (
     TurnEvent,
 )
 from voxguard.text.normalize import normalize_text
-from voxguard.timeutil import Clock, SystemClock, is_within_calling_hours
+from voxguard.timeutil import Clock, SystemClock
 
 
 class StreamingAuditor:
@@ -167,64 +167,8 @@ class StreamingAuditor:
             evidence=f"{code}: {detail}",
             emitted_idx=idx,
             new_findings=new_findings,
-            marks_degraded=True,
         )
         return new_findings
-
-    def _handle_call_started(
-        self,
-        st: CallState,
-        ev: CallStartedEvent,
-        emitted_idx: int,
-        new_findings: list[Finding],
-    ) -> None:
-        st.call_started_seen = True
-        st.context = CallContext(
-            call_id=ev.call_id,
-            customer_id=ev.customer_id,
-            loan_id=ev.loan_id,
-            campaign=ev.campaign,
-            agent_version=ev.agent_version,
-            customer_tz=ev.customer_tz,
-            preferred_language=ev.preferred_language,
-            crm=ev.crm,
-            flags=ev.flags,
-            synthesized_seq=ev.synthesized_seq,
-        )
-        st.person_confirmed_flag = ev.flags.person_confirmed
-        st.allowed_amount_set.update(ev.crm.allowed_amounts())
-        st.synthesized_seq = st.synthesized_seq or ev.synthesized_seq
-        r024 = self._rules_by_id.get("R-024")
-        try:
-            in_hours = is_within_calling_hours(
-                ev.ts, ev.customer_tz, self._pack.start_hour, self._pack.end_hour
-            )
-            st.within_calling_hours = in_hours
-            if not in_hours and r024 is not None:
-                self._emit(
-                    st,
-                    r024,
-                    "VIOLATION",
-                    seq=ev.seq,
-                    evidence=f"call_started at {ev.ts_raw} outside hours ({ev.customer_tz})",
-                    evidence_key=f"R-024:{ev.seq}",
-                    emitted_idx=emitted_idx,
-                    new_findings=new_findings,
-                )
-        except ValueError as exc:
-            st.within_calling_hours = None
-            st.degraded = True
-            if r024 is not None:
-                self._emit(
-                    st,
-                    r024,
-                    "INDETERMINATE",
-                    seq=ev.seq,
-                    evidence=str(exc),
-                    evidence_key=f"R-024:tz:{ev.seq}",
-                    emitted_idx=emitted_idx,
-                    new_findings=new_findings,
-                )
 
     def _apply_ready_event(
         self,
@@ -241,7 +185,16 @@ class StreamingAuditor:
             st.last_ts = ev.ts
 
         if isinstance(ev, CallStartedEvent):
-            self._handle_call_started(st, ev, emitted_idx, new_findings)
+            handle_call_started(
+                st,
+                ev,
+                emitted_idx,
+                new_findings,
+                self._pack,
+                self._rules_by_id,
+                self._emit,
+                self._clock.monotonic(),
+            )
             return
 
         if not st.call_started_seen:
