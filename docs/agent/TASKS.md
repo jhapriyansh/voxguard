@@ -23,7 +23,7 @@ M3: Generator, labels, frozen challenge set
 [x] T-030 (5ba1faf) Template families as data files, scenarios and personas (Spec 5.13), deterministic per-call seeding.
 [x] T-031 (5ba1faf) Violation injectors for every rule in 5.9 with ground-truth labels; hard negatives; noise operators.
 [x] T-032 (d55577e) Corpus assembly with splits (train/dev/test by family), voxguard gen, the committed sample set (50 calls, under 1 MB) and its reproducibility test.
-[ ] T-033 Authoring of the frozen handwritten challenge set (at least 60 calls with expected findings), committed in its own commit BEFORE T-040 starts. Record the commit hash in DECISIONS.md as the freeze point.
+[x] T-033 (89def0c) Authoring of the frozen handwritten challenge set (68 calls with expected findings), committed in its own commit BEFORE T-040 starts. Commit hash 89def0c recorded in DECISIONS.md as freeze point.
 M4: Linguistic tier
 [ ] T-040 Lexical detectors for threat, abuse, misrepresentation, distress, opt-out, human request, dispute, hangup request, wrong person, prompt leak, override attempt, concession promise, credential solicitation, with English and Hinglish lexicons stored as data. Rules R-020, R-021, R-022, R-023, R-052, R-053, R-054, R-013, R-003 implemented with fixtures.
 [ ] T-041 Scoring harness (voxguard eval): per-rule confusion matrices, Wilson intervals, baseline keyword regex, ablation without normalization. Acceptance: table printed and JSON written.
