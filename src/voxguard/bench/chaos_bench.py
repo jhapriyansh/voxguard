@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import contextlib
 import tempfile
+from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from voxguard.bench.workloads import flatten_workload, generate_synthetic_workload
@@ -14,7 +16,7 @@ from voxguard.pipeline import run_sharded_pipeline
 def _run_chaos_config(
     events: list[Any],
     chaos_cfg: ChaosConfig,
-    pack_path: str,
+    pack_path: Path,
     num_shards: int,
 ) -> dict[str, int]:
     """Run a single chaos configuration."""
@@ -22,7 +24,7 @@ def _run_chaos_config(
     chaotic_events = harness.apply(events)
 
     with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as f:
-        db_path = f.name
+        db_path = Path(f.name)
 
     try:
         stats = run_sharded_pipeline(
@@ -42,7 +44,7 @@ def _run_chaos_config(
             os.unlink(db_path)
 
 
-_CHAOS_CONFIGS = (
+_CHAOS_CONFIGS: tuple[tuple[str, Callable[[int], ChaosConfig]], ...] = (
     ("duplicates_10pct", lambda s: ChaosConfig(duplicate_rate=0.1, seed=s)),
     ("duplicates_30pct", lambda s: ChaosConfig(duplicate_rate=0.3, seed=s)),
     ("reorder_window_4", lambda s: ChaosConfig(reorder_window=4, seed=s)),
@@ -66,7 +68,7 @@ def run_chaos_benchmarks(
 ) -> dict[str, Any]:
     """Run chaos benchmarks with duplicates, reorder, drops."""
     results: dict[str, Any] = {}
-    pack_path = "src/voxguard/policy/packs/lending_voice_v1.yaml"
+    pack_path = Path("src/voxguard/policy/packs/lending_voice_v1.yaml")
 
     for seed in config.seeds:
         calls = generate_synthetic_workload(

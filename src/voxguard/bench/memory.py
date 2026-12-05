@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import tracemalloc
+from pathlib import Path
 from typing import Any
 
 from voxguard.bench.workloads import flatten_workload, generate_synthetic_workload
@@ -18,7 +19,7 @@ def run_memory_benchmarks(
     """Run memory footprint benchmarks."""
     results: dict[str, Any] = {}
 
-    compile_pack(load_policy_pack("src/voxguard/policy/packs/lending_voice_v1.yaml"))
+    compile_pack(load_policy_pack(Path(Path("src/voxguard/policy/packs/lending_voice_v1.yaml"))))
 
     # Test with 10,000 concurrent calls
     calls = generate_synthetic_workload(
@@ -31,7 +32,7 @@ def run_memory_benchmarks(
     import tempfile
 
     with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as f:
-        db_path = f.name
+        db_path = Path(f.name)
 
     try:
         tracemalloc.start()
@@ -39,8 +40,8 @@ def run_memory_benchmarks(
 
         stats = run_sharded_pipeline(
             events=events,
-            db_path=db_path,
-            pack_path="src/voxguard/policy/packs/lending_voice_v1.yaml",
+            db_path=Path(db_path),
+            pack_path=Path("src/voxguard/policy/packs/lending_voice_v1.yaml"),
             num_shards=4,
         )
 

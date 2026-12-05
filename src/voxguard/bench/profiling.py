@@ -6,6 +6,7 @@ import contextlib
 import cProfile
 import io
 import pstats
+from pathlib import Path
 from typing import Any
 
 from voxguard.bench.workloads import flatten_workload, generate_synthetic_workload
@@ -29,7 +30,7 @@ def run_profiling_benchmarks(
     import tempfile
 
     with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as f:
-        db_path = f.name
+        db_path = Path(f.name)
 
     try:
         profiler = cProfile.Profile()
@@ -37,8 +38,8 @@ def run_profiling_benchmarks(
 
         run_sharded_pipeline(
             events=events,
-            db_path=db_path,
-            pack_path="src/voxguard/policy/packs/lending_voice_v1.yaml",
+            db_path=Path(db_path),
+            pack_path=Path("src/voxguard/policy/packs/lending_voice_v1.yaml"),
             num_shards=4,
         )
 

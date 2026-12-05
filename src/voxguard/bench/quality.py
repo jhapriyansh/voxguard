@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
-
-from voxguard.policy import compile_pack, load_policy_pack
 
 
 def run_quality_benchmarks(
@@ -15,15 +14,17 @@ def run_quality_benchmarks(
     results: dict[str, Any] = {}
 
     # Use the eval harness to get quality metrics
-    from voxguard.eval.harness import evaluate_splits
+    from voxguard.eval.harness import (
+        run_evaluation,
+    )
 
-    pack = compile_pack(load_policy_pack("src/voxguard/policy/packs/lending_voice_v1.yaml"))
+    pack_path = Path("src/voxguard/policy/packs/lending_voice_v1.yaml")
 
-    # Evaluate on three splits
-    all_splits = evaluate_splits(pack)
+    # Evaluate on three splits using the eval harness
+    eval_result = run_evaluation(pack_path)
 
-    for split in all_splits:
-        results[split.split_name] = {
+    for split_name, split in eval_result.splits.items():
+        results[split_name] = {
             "num_calls": split.num_calls,
             "macro_precision": split.macro_precision,
             "macro_recall": split.macro_recall,

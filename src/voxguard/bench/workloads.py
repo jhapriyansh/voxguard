@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+from voxguard.schema.context import CallFlags, CrmSnapshot
 from voxguard.schema.events import (
     CallEndedEvent,
     CallStartedEvent,
@@ -14,7 +15,7 @@ from voxguard.schema.events import (
 )
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class WorkloadCall:
     """A single synthetic call with its events."""
 
@@ -52,7 +53,7 @@ def _create_call_started(
     customer_id: str,
     call_start: datetime,
     rng: Any,
-) -> Any:
+) -> CallStartedEvent:
     """Create a CallStartedEvent."""
 
     return CallStartedEvent(
@@ -69,21 +70,21 @@ def _create_call_started(
         agent_version="v1.0",
         customer_tz="Asia/Kolkata",
         preferred_language="en",
-        crm={
-            "emi_amount": 5000.0,
-            "due_amount": 5000.0,
-            "min_payable": 2000.0,
-            "late_fee": 250.0,
-            "total_outstanding": 45000.0,
-            "overdue_days": 5,
-            "due_date": "2026-12-01",
-        },
-        flags={
-            "dnc": False,
-            "hardship": False,
-            "dispute_open": False,
-            "person_confirmed": True,
-        },
+        crm=CrmSnapshot(
+            emi_amount=5000.0,
+            due_amount=5000.0,
+            min_payable=2000.0,
+            late_fee=250.0,
+            total_outstanding=45000.0,
+            overdue_days=5,
+            due_date="2026-12-01",
+        ),
+        flags=CallFlags(
+            dnc=False,
+            hardship=False,
+            dispute_open=False,
+            person_confirmed=True,
+        ),
         synthesized_seq=True,
     )
 
@@ -161,12 +162,12 @@ def generate_synthetic_workload(
     num_calls: int,
     seed: int = 0,
     events_per_call: int = 10,
-) -> list[Any]:
+) -> list[WorkloadCall]:
     """Generate a synthetic workload of calls with events."""
     import random
 
     rng = random.Random(seed)
-    calls: list[Any] = []
+    calls: list[WorkloadCall] = []
     base_time = datetime(2026, 12, 3, 10, 0, 0, tzinfo=UTC)
 
     for i in range(num_calls):

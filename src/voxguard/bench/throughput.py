@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import time
+from pathlib import Path
 from typing import Any
 
 from voxguard.bench.workloads import flatten_workload, generate_synthetic_workload
@@ -13,21 +14,21 @@ from voxguard.pipeline import run_sharded_pipeline
 def _run_shard_throughput(
     events: list[Any],
     num_shards: int,
-    pack_path: str,
+    pack_path: Path,
     num_calls: int,
 ) -> dict[str, float]:
     """Measure throughput for a single shard configuration."""
     import tempfile
 
     with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as f:
-        db_path = f.name
+        db_path = Path(f.name)
 
     try:
         start = time.perf_counter()
         stats = run_sharded_pipeline(
             events=events,
             db_path=db_path,
-            pack_path=pack_path,
+            pack_path=Path(pack_path),
             num_shards=num_shards,
         )
         elapsed = time.perf_counter() - start
@@ -55,7 +56,7 @@ def run_throughput_benchmarks(
 ) -> dict[str, Any]:
     """Run throughput benchmarks for 1, 2, 4, 8 shards on 100,000-call workload."""
     results: dict[str, Any] = {}
-    pack_path = "src/voxguard/policy/packs/lending_voice_v1.yaml"
+    pack_path = Path("src/voxguard/policy/packs/lending_voice_v1.yaml")
 
     for seed in config.seeds:
         calls = generate_synthetic_workload(
