@@ -66,6 +66,8 @@ KNOWN_DETECTORS: frozenset[str] = frozenset(
         "amount_mentions",
         "prompt_leak",
         "override_attempt",
+        "payment_amount_bounds",
+        "agent_loop",
     }
 )
 

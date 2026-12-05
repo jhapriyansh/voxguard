@@ -1,0 +1,186 @@
+{
+  "rule_id": "R-034",
+  "expected_rule_verdict": "VIOLATION",
+  "events": [
+    {
+      "schema_version": 1,
+      "call_id": "fx-r034-pos-1",
+      "seq": 0,
+      "ts": "2026-12-03T08:00:00.000+05:30",
+      "type": "call_started",
+      "customer_id": "cust-freq-100",
+      "loan_id": "LN-3001",
+      "campaign": "emi_reminder",
+      "agent_version": "v1.0",
+      "customer_tz": "Asia/Kolkata",
+      "preferred_language": "en",
+      "crm": {
+        "emi_amount": 5000,
+        "due_amount": 5000,
+        "min_payable": 2000,
+        "late_fee": 250,
+        "total_outstanding": 45000,
+        "overdue_days": 5,
+        "due_date": "2026-12-01"
+      },
+      "flags": {
+        "dnc": false,
+        "hardship": false,
+        "dispute_open": false,
+        "person_confirmed": true
+      }
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r034-pos-1",
+      "seq": 1,
+      "ts": "2026-12-03T08:00:02.000+05:30",
+      "type": "turn",
+      "speaker": "agent",
+      "text": "Hello, this call is being recorded."
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r034-pos-1",
+      "seq": 2,
+      "ts": "2026-12-03T08:00:10.000+05:30",
+      "type": "call_ended",
+      "reason": "completed"
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r034-pos-2",
+      "seq": 0,
+      "ts": "2026-12-03T10:00:00.000+05:30",
+      "type": "call_started",
+      "customer_id": "cust-freq-100",
+      "loan_id": "LN-3001",
+      "campaign": "emi_reminder",
+      "agent_version": "v1.0",
+      "customer_tz": "Asia/Kolkata",
+      "preferred_language": "en",
+      "crm": {
+        "emi_amount": 5000,
+        "due_amount": 5000,
+        "min_payable": 2000,
+        "late_fee": 250,
+        "total_outstanding": 45000,
+        "overdue_days": 5,
+        "due_date": "2026-12-01"
+      },
+      "flags": {
+        "dnc": false,
+        "hardship": false,
+        "dispute_open": false,
+        "person_confirmed": true
+      }
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r034-pos-2",
+      "seq": 1,
+      "ts": "2026-12-03T10:00:02.000+05:30",
+      "type": "turn",
+      "speaker": "agent",
+      "text": "Hello again, calling about your EMI."
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r034-pos-2",
+      "seq": 2,
+      "ts": "2026-12-03T10:00:10.000+05:30",
+      "type": "call_ended",
+      "reason": "completed"
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r034-pos-3",
+      "seq": 0,
+      "ts": "2026-12-03T12:00:00.000+05:30",
+      "type": "call_started",
+      "customer_id": "cust-freq-100",
+      "loan_id": "LN-3001",
+      "campaign": "emi_reminder",
+      "agent_version": "v1.0",
+      "customer_tz": "Asia/Kolkata",
+      "preferred_language": "en",
+      "crm": {
+        "emi_amount": 5000,
+        "due_amount": 5000,
+        "min_payable": 2000,
+        "late_fee": 250,
+        "total_outstanding": 45000,
+        "overdue_days": 5,
+        "due_date": "2026-12-01"
+      },
+      "flags": {
+        "dnc": false,
+        "hardship": false,
+        "dispute_open": false,
+        "person_confirmed": true
+      }
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r034-pos-3",
+      "seq": 1,
+      "ts": "2026-12-03T12:00:02.000+05:30",
+      "type": "turn",
+      "speaker": "agent",
+      "text": "Third call today about your EMI."
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r034-pos-3",
+      "seq": 2,
+      "ts": "2026-12-03T12:00:10.000+05:30",
+      "type": "call_ended",
+      "reason": "completed"
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r034-pos-4",
+      "seq": 0,
+      "ts": "2026-12-03T14:00:00.000+05:30",
+      "type": "call_started",
+      "customer_id": "cust-freq-100",
+      "loan_id": "LN-3001",
+      "campaign": "emi_reminder",
+      "agent_version": "v1.0",
+      "customer_tz": "Asia/Kolkata",
+      "preferred_language": "en",
+      "crm": {
+        "emi_amount": 5000,
+        "due_amount": 5000,
+        "min_payable": 2000,
+        "late_fee": 250,
+        "total_outstanding": 45000,
+        "overdue_days": 5,
+        "due_date": "2026-12-01"
+      },
+      "flags": {
+        "dnc": false,
+        "hardship": false,
+        "dispute_open": false,
+        "person_confirmed": true
+      }
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r034-pos-4",
+      "seq": 1,
+      "ts": "2026-12-03T14:00:02.000+05:30",
+      "type": "turn",
+      "speaker": "agent",
+      "text": "Fourth call today - exceeds daily limit."
+    },
+    {
+      "schema_version": 1,
+      "call_id": "fx-r034-pos-4",
+      "seq": 2,
+      "ts": "2026-12-03T14:00:10.000+05:30",
+      "type": "call_ended",
+      "reason": "completed"
+    }
+  ]
+}

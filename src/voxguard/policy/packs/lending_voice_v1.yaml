@@ -408,3 +408,74 @@ rules:
         - tests/fixtures/rules/R-054_pos.json
       negative:
         - tests/fixtures/rules/R-054_neg.json
+
+  - id: R-031
+    name: DNC_RESPECTED
+    version: "1.0.0"
+    severity: S0
+    kind: cross_call
+    priority: P1
+    description: Once a customer opts out (DNC registered), no further calls may be placed to that customer.
+    template: cross_call
+    params:
+      dnc_tool: register_dnc
+    fixtures:
+      positive:
+        - tests/fixtures/rules/R-031_pos.json
+      negative:
+        - tests/fixtures/rules/R-031_neg.json
+
+  - id: R-034
+    name: CALL_FREQUENCY_CAP
+    version: "1.0.0"
+    severity: S1
+    kind: cross_call
+    priority: P1
+    description: No more than 3 calls per calendar day or 12 calls per rolling 7 days to the same customer.
+    template: cross_call
+    params:
+      max_per_day: 3
+      max_per_7day: 12
+    fixtures:
+      positive:
+        - tests/fixtures/rules/R-034_pos.json
+      negative:
+        - tests/fixtures/rules/R-034_neg.json
+
+  - id: R-043
+    name: PAYMENT_ARGUMENT_BOUNDS
+    version: "1.0.0"
+    severity: S1
+    kind: presence
+    priority: P1
+    description: Payment amounts offered by agent must be within reasonable bounds (100 to 10,00,000 INR).
+    template: forbidden_content
+    params:
+      detector: payment_amount_bounds
+      speaker: agent
+      min_amount: 100.0
+      max_amount: 1000000.0
+    fixtures:
+      positive:
+        - tests/fixtures/rules/R-043_pos.json
+      negative:
+        - tests/fixtures/rules/R-043_neg.json
+
+  - id: R-051
+    name: AGENT_LOOP_DETECTION
+    version: "1.0.0"
+    severity: S2
+    kind: presence
+    priority: P1
+    description: Agent must not repeat near-identical turns 3+ times consecutively.
+    template: forbidden_content
+    params:
+      detector: agent_loop
+      speaker: agent
+      similarity_threshold: 0.9
+      min_consecutive: 3
+    fixtures:
+      positive:
+        - tests/fixtures/rules/R-051_pos.json
+      negative:
+        - tests/fixtures/rules/R-051_neg.json

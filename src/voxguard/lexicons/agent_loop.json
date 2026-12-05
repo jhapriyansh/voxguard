@@ -1,0 +1,45 @@
+{
+  "categories": {
+    "repetitive_agent_phrase": {
+      "en": [
+        "i understand",
+        "i hear you",
+        "i see",
+        "okay",
+        "alright",
+        "sure",
+        "right",
+        "got it",
+        "understood",
+        "of course",
+        "certainly",
+        "absolutely",
+        "that is correct",
+        "as i said",
+        "like i said",
+        "as mentioned",
+        "let me repeat",
+        "let me say again",
+        "i already told you",
+        "i told you",
+        "we discussed this",
+        "we talked about this"
+      ],
+      "hi": [
+        "मैं समझता हूँ",
+        "मैं समझती हूँ",
+        "समझ गया",
+        "समझ गई",
+        "ठीक है",
+        "ठीक है न",
+        "बिल्कुल",
+        "जरूर",
+        "बेशक",
+        "जैसा मैंने कहा",
+        "मैंने तो कहा था",
+        "हमने बात की थी",
+        "हमने चर्चा की थी"
+      ]
+    }
+  }
+}

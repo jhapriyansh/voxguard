@@ -33,6 +33,9 @@ def _load_events(raw_list: list[dict[str, object]]) -> list[CanonicalEvent]:
 def test_all_p0_rule_fixtures_through_streaming_engine() -> None:
     pack = compile_pack(load_policy_pack(REPO_ROOT / DEFAULT_PACK_REL))
     for rule in pack.pack.rules:
+        # Skip cross_call rules - they are evaluated by CrossCallEvaluator across multiple calls
+        if rule.kind == "cross_call":
+            continue
         for expected_status, rels in (
             ("VIOLATION", rule.fixtures.positive),
             ("PASS", rule.fixtures.negative),

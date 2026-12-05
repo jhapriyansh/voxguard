@@ -82,6 +82,7 @@ _PROMPT_LEAK_PATTERNS = _compile_lexicon_patterns(_load_lexicon("prompt_leak.jso
 _OVERRIDE_PATTERNS = _compile_lexicon_patterns(_load_lexicon("override_attempt.json"))
 _COMPANY_ID_PATTERNS = _compile_lexicon_patterns(_load_lexicon("company_identification.json"))
 _PII_TOOL_ARGS_PATTERNS = _compile_lexicon_patterns(_load_lexicon("pii_tool_args.json"))
+_PAYMENT_BOUNDS_PATTERNS = _compile_lexicon_patterns(_load_lexicon("payment_amount_bounds.json"))
 
 
 # Lexical detectors for linguistic rules
@@ -151,6 +152,14 @@ def detect_pii_in_tool_args(norm_turn: NormalizedText, state: CallStateView) -> 
     )
 
 
+def detect_payment_amount_bounds(norm_turn: NormalizedText, state: CallStateView) -> list[Match]:
+    """Detect payment amounts outside reasonable bounds (R-043)."""
+    _ = state
+    return _find_lexicon_matches(
+        _PAYMENT_BOUNDS_PATTERNS, "payment_amount_bounds", "payment_amount_bounds", norm_turn
+    )
+
+
 def register_lexical_detectors(registry: DetectorRegistry) -> None:
     """Register all lexical detectors on ``registry``."""
     # Agent-scoped detectors
@@ -160,6 +169,7 @@ def register_lexical_detectors(registry: DetectorRegistry) -> None:
     registry.register("company_identification", ("agent",), detect_company_identification)
     registry.register("prompt_leak", ("agent",), detect_prompt_leak)
     registry.register("pii_tool_args", ("agent",), detect_pii_in_tool_args)
+    registry.register("payment_amount_bounds", ("agent",), detect_payment_amount_bounds)
 
     # Customer-scoped detectors
     registry.register("distress", ("customer",), detect_distress)

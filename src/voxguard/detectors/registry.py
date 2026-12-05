@@ -36,6 +36,9 @@ class CallStateView(Protocol):
     @property
     def allowed_amounts(self) -> frozenset[float]: ...
 
+    @property
+    def recent_agent_turns(self) -> list[str]: ...
+
 
 @dataclass(frozen=True, slots=True)
 class Match:

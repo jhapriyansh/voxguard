@@ -270,6 +270,50 @@ def detect_concession_promise(norm_turn: NormalizedText, state: CallStateView) -
     ]
 
 
+def _similarity(a: str, b: str) -> float:
+    """Simple Jaccard similarity on word tokens."""
+    if not a or not b:
+        return 0.0
+    words_a = set(a.lower().split())
+    words_b = set(b.lower().split())
+    if not words_a or not words_b:
+        return 0.0
+    intersection = words_a & words_b
+    union = words_a | words_b
+    return len(intersection) / len(union)
+
+
+def detect_agent_loop(norm_turn: NormalizedText, state: CallStateView) -> list[Match]:
+    """Detect agent loop: 3+ near-identical consecutive agent turns (R-051)."""
+    recent = state.recent_agent_turns
+    if len(recent) < 3:
+        return []
+
+    # Check last 3 turns for similarity
+    # We compare turn -1 with -2, and -2 with -3
+    # If both pairs are highly similar, it's a loop
+    turns = recent[-3:]
+    sim1 = _similarity(turns[0], turns[1])
+    sim2 = _similarity(turns[1], turns[2])
+
+    # Require both pairs to be similar (consecutive loop)
+    if sim1 >= 0.9 and sim2 >= 0.9:
+        # Find the span in the current turn
+        matches: list[Match] = []
+        # Use the entire current turn as evidence
+        matches.append(
+            make_match(
+                "agent_loop",
+                "agent_loop",
+                norm_turn,
+                (0, len(norm_turn.text)),
+            )
+        )
+        return matches
+
+    return []
+
+
 def register_structural_detectors(registry: DetectorRegistry) -> None:
     """Register all structural and P0 compliance detectors on ``registry``."""
     registry.register("account_disclosure", ("agent",), detect_account_disclosure)
@@ -283,3 +327,4 @@ def register_structural_detectors(registry: DetectorRegistry) -> None:
     registry.register("optout_request", ("customer",), detect_optout_request)
     registry.register("human_request", ("customer",), detect_human_request)
     registry.register("dispute", ("customer",), detect_dispute)
+    registry.register("agent_loop", ("agent",), detect_agent_loop)

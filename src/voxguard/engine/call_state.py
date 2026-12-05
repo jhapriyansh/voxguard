@@ -42,6 +42,7 @@ class CallState:
         "optout_resolved",
         "pending_tool_calls",
         "person_confirmed_flag",
+        "_recent_agent_turns",
         "reorder",
         "rule_verdicts",
         "satisfied_obligations",
@@ -92,6 +93,7 @@ class CallState:
         self.emitted_keys: set[str] = set()
         self.rule_verdicts: dict[str, VerdictStatus] = {}
         self.findings: list[Finding] = []
+        self._recent_agent_turns: list[str] = []  # Last N agent turn texts for loop detection
 
     @property
     def verified(self) -> bool:
@@ -107,6 +109,11 @@ class CallState:
     def allowed_amounts(self) -> frozenset[float]:
         """Immutable snapshot of currently grounded monetary amounts."""
         return frozenset(self.allowed_amount_set)
+
+    @property
+    def recent_agent_turns(self) -> list[str]:
+        """Recent agent turn texts for loop detection."""
+        return self._recent_agent_turns
 
     def to_expr_env(self) -> dict[str, Any]:
         """Build a safe evaluation environment for policy expressions."""

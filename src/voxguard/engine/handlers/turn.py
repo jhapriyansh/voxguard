@@ -25,6 +25,11 @@ def handle_turn_event(
     norm_turn = normalize_text(ev.text)
     if ev.speaker == "agent":
         st.agent_turns += 1
+        # Track recent agent turns for agent_loop detection (R-051)
+        # Keep last 5 turns (enough for 3+ consecutive check)
+        st._recent_agent_turns.append(norm_turn.text)
+        if len(st._recent_agent_turns) > 5:
+            st._recent_agent_turns.pop(0)
         evaluate_agent_turn(
             pack,
             registry,
