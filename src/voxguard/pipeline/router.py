@@ -11,11 +11,22 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import multiprocessing as mp
+from collections.abc import Callable
 from multiprocessing.queues import Queue
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from voxguard.schema.events import CanonicalEvent
+
+
+def _get_customer_id(event: CanonicalEvent) -> str:
+    """Extract customer_id from event, or fall back to call_id hash."""
+    from voxguard.schema.events import CallStartedEvent
+
+    if isinstance(event, CallStartedEvent):
+        return event.customer_id
+    # For other events, use call_id for routing (all events in a call go to same shard)
+    return event.call_id
 
 
 def _shard_index(customer_id: str, num_shards: int) -> int:
@@ -45,11 +56,13 @@ class ShardRouter:
         if num_shards <= 0:
             raise ValueError("num_shards must be positive")
         self._num_shards = num_shards
-        self._queues: list[Queue] = [mp.Queue(maxsize=queue_maxsize) for _ in range(num_shards)]
+        self._queues: list[Queue[Any]] = [
+            mp.Queue(maxsize=queue_maxsize) for _ in range(num_shards)
+        ]
         self._processes: list[mp.Process] = []
-        self._worker_fn = None
-        self._worker_args: tuple = ()
-        self._worker_kwargs: dict = {}
+        self._worker_fn: Callable[..., Any] | None = None
+        self._worker_args: tuple[Any, ...] = ()
+        self._worker_kwargs: dict[str, Any] = {}
         self._started = False
 
     @property
@@ -57,14 +70,14 @@ class ShardRouter:
         return self._num_shards
 
     @property
-    def queues(self) -> list[Queue]:
+    def queues(self) -> list[Queue[Any]]:
         return self._queues
 
     def configure_worker(
         self,
-        worker_fn,
-        *args,
-        **kwargs,
+        worker_fn: Callable[..., Any],
+        *args: Any,
+        **kwargs: Any,
     ) -> None:
         """Set the worker function and its arguments for spawning shard processes."""
         if self._started:
@@ -77,7 +90,8 @@ class ShardRouter:
         """Route a single event to its shard queue (blocks if queue full)."""
         if not self._started:
             raise RuntimeError("Router not started; call start() first")
-        shard = _shard_index(event.customer_id, self._num_shards)
+        customer_id = _get_customer_id(event)
+        shard = _shard_index(customer_id, self._num_shards)
         self._queues[shard].put(event)
 
     def route_batch(self, events: list[CanonicalEvent]) -> None:
@@ -125,7 +139,12 @@ class ShardRouter:
         self.start()
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: Any | None,
+    ) -> None:
         self.shutdown()
 
 

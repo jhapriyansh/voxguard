@@ -15,7 +15,15 @@ from voxguard.engine import EngineConfig, StreamingAuditor
 from voxguard.pipeline.sink_sqlite import SqliteSink
 from voxguard.policy import compile_pack, load_policy_pack
 from voxguard.policy.templates import CompiledPack
-from voxguard.schema.events import CanonicalEvent
+from voxguard.schema.events import (
+    CallEndedEvent,
+    CallStartedEvent,
+    CanonicalEvent,
+    ToolCallEvent,
+    ToolResultEvent,
+    TransferEvent,
+    TurnEvent,
+)
 
 if TYPE_CHECKING:
     from voxguard.timeutil import Clock
@@ -23,9 +31,24 @@ if TYPE_CHECKING:
 SENTINEL = None
 
 
+def _is_canonical_event(event: Any) -> bool:
+    """Check if event is a CanonicalEvent (TypeAliasType workaround for mypy)."""
+    return isinstance(
+        event,
+        (
+            CallStartedEvent,
+            TurnEvent,
+            ToolCallEvent,
+            ToolResultEvent,
+            TransferEvent,
+            CallEndedEvent,
+        ),
+    )
+
+
 def _shard_worker(
     shard_idx: int,
-    in_queue: Queue,
+    in_queue: Queue[Any],
     db_path: Path,
     pack_path: Path,
     engine_config: EngineConfig,
@@ -46,7 +69,9 @@ def _shard_worker(
         sink.close()
 
 
-def _init_worker(pack_path: Path, engine_config: EngineConfig, clock: Clock | None):
+def _init_worker(
+    pack_path: Path, engine_config: EngineConfig, clock: Clock | None
+) -> tuple[CompiledPack, StreamingAuditor]:
     """Load pack and create auditor."""
     pack = compile_pack(load_policy_pack(pack_path))
     auditor = StreamingAuditor(pack, clock=clock, config=engine_config)
@@ -72,7 +97,7 @@ def _init_run_metadata(
 
 
 def _process_events(
-    in_queue: Queue,
+    in_queue: Queue[Any],
     auditor: StreamingAuditor,
     sink: SqliteSink,
 ) -> tuple[int, int]:
@@ -86,7 +111,7 @@ def _process_events(
             break
         if event is SENTINEL:
             break
-        if not isinstance(event, CanonicalEvent):
+        if not _is_canonical_event(event):
             continue
         findings, verdict = auditor.process_event(event)
         if findings:

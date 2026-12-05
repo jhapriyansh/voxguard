@@ -91,6 +91,7 @@ class CrossCallEvaluator:
                     s.rule_verdicts,
                 )
                 for s in call_summaries
+                if s.customer_id is not None
             ]
         )
         return [self._evaluate_history(h) for h in histories]
