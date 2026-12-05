@@ -52,6 +52,8 @@ class _OracleState:
     pending_tool_calls: MappingProxyType[str, tuple[str, int]] = MappingProxyType({})
     tools_called: frozenset[str] = frozenset()
     tools_succeeded: frozenset[str] = frozenset()
+    # Tool call arguments for PII detection (R-013)
+    tool_call_args: MappingProxyType[str, dict[str, Any]] = MappingProxyType({})
 
     # Findings accumulated
     findings: tuple[Match, ...] = ()

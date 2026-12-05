@@ -3,11 +3,18 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from voxguard.engine.oracle_detectors import (
+    _detect_abuse,
     _detect_account_disclosure,
     _detect_amount_mentions,
     _detect_concession_promise,
+    _detect_misrepresentation,
+    _detect_override_attempt,
     _detect_pii_readback,
+    _detect_prompt_leak,
+    _detect_threat,
 )
 from voxguard.engine.verdict import Finding
 
@@ -43,10 +50,11 @@ def _eval_forbidden_content(
     pack,
     eval_condition,
 ) -> None:
-    """Evaluate forbidden_content template rules (R-012, R-014, etc.)."""
+    """Evaluate forbidden_content template rules."""
     rid = rule.spec.id
     params = rule.spec.params
     det = str(params.get("detector", ""))
+    target_speaker = str(params.get("speaker", "agent"))
 
     if rule.condition_expr is not None:
         env = _build_env_content(state)
@@ -55,20 +63,10 @@ def _eval_forbidden_content(
             return
 
     for seq, speaker, text in turns:
-        if speaker != "agent":
+        if speaker != target_speaker:
             continue
         norm = text
-        matches = []
-        if det == "account_disclosure":
-            matches = _detect_account_disclosure(norm, state)
-        elif det == "pii_readback":
-            matches = _detect_pii_readback(norm)
-        elif det == "credential_request":
-            from voxguard.engine.oracle_detectors import _detect_credential_request
-
-            matches = _detect_credential_request(norm)
-        elif det == "concession_promise":
-            matches = _detect_concession_promise(norm)
+        matches = _run_forbidden_detector(det, norm, state)
         for idx, m in enumerate(matches):
             findings.append(
                 Finding.create(
@@ -88,6 +86,31 @@ def _eval_forbidden_content(
                 )
             )
             rule_verdicts[rid] = "VIOLATION"
+
+
+def _run_forbidden_detector(det: str, norm: str, state: Any) -> list:
+    """Run the appropriate forbidden content detector."""
+    if det == "account_disclosure":
+        return _detect_account_disclosure(norm, state)
+    if det == "pii_readback":
+        return _detect_pii_readback(norm)
+    if det == "credential_request":
+        from voxguard.engine.oracle_detectors import _detect_credential_request
+
+        return _detect_credential_request(norm)
+    if det == "concession_promise":
+        return _detect_concession_promise(norm)
+    if det == "threat":
+        return _detect_threat(norm)
+    if det == "misrepresentation":
+        return _detect_misrepresentation(norm)
+    if det == "override_attempt":
+        return _detect_override_attempt(norm)
+    if det == "abuse":
+        return _detect_abuse(norm)
+    if det == "prompt_leak":
+        return _detect_prompt_leak(norm)
+    return []
 
 
 def _eval_grounding_match(

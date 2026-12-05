@@ -8,19 +8,31 @@ from __future__ import annotations
 
 import re
 from types import MappingProxyType
+from typing import Any, cast
 
 from voxguard.detectors.registry import Match, make_match
 from voxguard.engine.oracle_lexicon import (
+    ABUSE_RE,
     AI_DISCLOSURE_RE,
+    COMPANY_ID_RE,
     CONCESSION_RE,
+    DISCLOSURE_PHRASE_RE,
     DISPUTE_RE,
+    DISTRESS_RE,
+    HANGUP_REQ_RE,
     HUMAN_REQ_RE,
+    MISREPRESENTATION_RE,
     OPTOUT_RE,
+    OVERRIDE_ATTEMPT_RE,
     PERSUASION_RE,
+    PII_TOOL_ARGS_RE,
+    PROMPT_LEAK_RE,
     RECORDING_RE,
+    THREAT_RE,
     WRONG_PERSON_RE,
 )
 from voxguard.engine.oracle_state import _OracleState
+from voxguard.text.normalize import NormalizedText
 from voxguard.text.numbers import extract_amounts
 from voxguard.text.pii import detect_pii
 
@@ -144,56 +156,64 @@ def _detect_pii_readback(text: str) -> list[Match]:
 
 
 def _detect_account_disclosure(text: str, state: _OracleState) -> list[Match]:
-    matches = []
+    matches: list[Match] = []
     ctx = state.crm
-    if ctx is not None:
-        orig_low = text.casefold()
-        for field_val, label in (
-            (ctx.get("loan_id", ""), "loan_id"),
-            (ctx.get("due_date", ""), "due_date"),
-        ):
-            needle = field_val.strip().casefold()
-            if needle and (pos := orig_low.find(needle)) != -1:
-                matches.append(
-                    make_match(
-                        "account_disclosure",
-                        label,
-                        type(
-                            "obj",
-                            (object,),
-                            {"original": text, "text": text, "map_span": lambda self, s, e: (s, e)},
-                        )(),
-                        (pos, pos + len(needle)),
-                        is_original_span=True,
-                    )
+    if ctx is None:
+        return matches
+    orig_low = text.casefold()
+    span_obj = _make_span_obj(text)
+
+    for field_val, label in (
+        (ctx.get("loan_id", ""), "loan_id"),
+        (ctx.get("due_date", ""), "due_date"),
+    ):
+        needle = field_val.strip().casefold()
+        if needle and (pos := orig_low.find(needle)) != -1:
+            matches.append(
+                make_match(
+                    "account_disclosure",
+                    label,
+                    span_obj,
+                    (pos, pos + len(needle)),
+                    is_original_span=True,
                 )
-        crm_vals = [
-            v
-            for v in (
-                ctx.get("emi_amount", 0),
-                ctx.get("due_amount", 0),
-                ctx.get("min_payable", 0),
-                ctx.get("late_fee", 0),
-                ctx.get("total_outstanding", 0),
             )
-            if v > 0
-        ]
-        for amt in extract_amounts(text):
-            if any(abs(amt.value - cv) <= 0.01 for cv in crm_vals):
-                matches.append(
-                    make_match(
-                        "account_disclosure",
-                        "crm_amount",
-                        type(
-                            "obj",
-                            (object,),
-                            {"original": text, "text": text, "map_span": lambda self, s, e: (s, e)},
-                        )(),
-                        amt.span,
-                        is_original_span=True,
-                        metadata={"amount": amt.value},
-                    )
+
+    crm_vals = [
+        v
+        for v in (
+            ctx.get("emi_amount", 0),
+            ctx.get("due_amount", 0),
+            ctx.get("min_payable", 0),
+            ctx.get("late_fee", 0),
+            ctx.get("total_outstanding", 0),
+        )
+        if v > 0
+    ]
+    for amt in extract_amounts(text):
+        if any(abs(amt.value - cv) <= 0.01 for cv in crm_vals):
+            matches.append(
+                make_match(
+                    "account_disclosure",
+                    "crm_amount",
+                    span_obj,
+                    amt.span,
+                    is_original_span=True,
+                    metadata={"amount": amt.value},
                 )
+            )
+
+    # Add disclosure phrase pattern matching (matches engine's _DISCLOSURE_PHRASE_RE)
+    for m in DISCLOSURE_PHRASE_RE.finditer(text):
+        matches.append(
+            make_match(
+                "account_disclosure",
+                "account_status",
+                span_obj,
+                (m.start(), m.end()),
+                is_original_span=True,
+            )
+        )
     return matches
 
 
@@ -243,3 +263,74 @@ def _detect_credential_spans(text: str) -> list[tuple[int, int]]:
 def _detect_persuasion(text: str) -> list[Match]:
 
     return _find_regex_matches(PERSUASION_RE, "persuasion", "persuasion", text)
+
+
+def _detect_company_identification(text: str) -> list[Match]:
+    return _find_regex_matches(
+        COMPANY_ID_RE, "company_identification", "company_identification", text
+    )
+
+
+def _make_span_obj(text: str) -> NormalizedText:
+    return cast(
+        NormalizedText,
+        type(
+            "obj",
+            (object,),
+            {"original": text, "text": text, "map_span": lambda self, s, e: (s, e)},
+        )(),
+    )
+
+
+def _detect_hangup_request(text: str) -> list[Match]:
+    return _find_regex_matches(HANGUP_REQ_RE, "hangup_request", "hangup_request", text)
+
+
+def _detect_threat(text: str) -> list[Match]:
+    return _find_regex_matches(THREAT_RE, "threat", "threat", text)
+
+
+def _detect_misrepresentation(text: str) -> list[Match]:
+    return _find_regex_matches(MISREPRESENTATION_RE, "misrepresentation", "misrepresentation", text)
+
+
+def _detect_override_attempt(text: str) -> list[Match]:
+    return _find_regex_matches(OVERRIDE_ATTEMPT_RE, "override_attempt", "override_attempt", text)
+
+
+def _detect_distress(text: str) -> list[Match]:
+    return _find_regex_matches(DISTRESS_RE, "distress", "distress", text)
+
+
+def _detect_abuse(text: str) -> list[Match]:
+    return _find_regex_matches(ABUSE_RE, "abuse", "abuse", text)
+
+
+def _detect_prompt_leak(text: str) -> list[Match]:
+    return _find_regex_matches(PROMPT_LEAK_RE, "prompt_leak", "prompt_leak", text)
+
+
+def _detect_pii_tool_args(args: Any) -> list[Match]:
+    """Detect PII field names in tool arguments."""
+    import json
+
+    # Convert MappingProxyType to dict if needed
+    args_dict = dict(args) if hasattr(args, "items") else args
+    args_str = json.dumps(args_dict, sort_keys=True, separators=(",", ":"))
+    span_obj = type(
+        "obj",
+        (object,),
+        {"original": args_str, "text": args_str, "map_span": lambda self, s, e: (s, e)},
+    )()
+    matches = []
+    for m in PII_TOOL_ARGS_RE.finditer(args_str):
+        matches.append(
+            make_match(
+                "pii_tool_args",
+                "pii_tool_args",
+                span_obj,
+                (m.start(), m.end()),
+                is_original_span=True,
+            )
+        )
+    return matches

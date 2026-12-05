@@ -1,9 +1,4 @@
-"""Rule-template evaluation helpers for the streaming compliance engine.
-
-Invariants upheld:
-- INV-04: Fail-closed handling of degraded traces for obligation/precedence/tool_guard rules.
-- INV-12: S0 presence/precedence/tool_guard violations emit immediately on the violating event.
-"""
+"""Rule-template evaluation helpers for the streaming compliance engine."""
 
 from __future__ import annotations
 
@@ -164,6 +159,9 @@ def _eval_forbidden(
     if rule.condition_expr is not None and not bool(eval_expr(rule.condition_expr, env)):
         return
     det = str(rule.spec.params.get("detector", ""))
+    # Skip pii_tool_args detector on agent speech - it's evaluated on tool calls instead
+    if det == "pii_tool_args":
+        return
     for idx, m in enumerate(_run_det(registry, det, "agent", norm_turn, st)):
         emit(
             st,
@@ -348,7 +346,6 @@ def _satisfy_obligations_on_tool_call(st: CallState, ev: ToolCallEvent) -> None:
     if "R-032" in st.active_obligations and ev.tool_name in {"transfer_to_human", "log_dispute"}:
         st.satisfied_obligations.add("R-032")
         st.active_obligations.pop("R-032", None)
-
     # R-023 satisfaction: transfer_to_human or check_hardship
     if "R-023" in st.active_obligations and ev.tool_name in {"transfer_to_human", "check_hardship"}:
         st.satisfied_obligations.add("R-023")

@@ -9,12 +9,14 @@ from collections.abc import Mapping
 from typing import Any
 
 from voxguard.engine.oracle_content import _evaluate_content_rules  # type: ignore[attr-defined]
+from voxguard.engine.oracle_detectors import _detect_pii_tool_args
 from voxguard.engine.oracle_obligation import _evaluate_obligation_rules  # type: ignore[attr-defined]
 from voxguard.engine.oracle_precedence import _evaluate_precedence_rules  # type: ignore[attr-defined]
 from voxguard.engine.oracle_toolguard_integrity import (  # type: ignore[attr-defined]
     _eval_payment_before_verify,
     _evaluate_toolguard_integrity_rules,
 )
+from voxguard.engine.verdict import Finding
 
 
 def _build_env(state: Any) -> dict[str, Any]:
@@ -135,6 +137,9 @@ def _evaluate_rules(
     )
     _eval_payment_before_verify(state, events, findings, rule_verdicts, call_id, pack)
 
+    # R-013: PII in tool arguments
+    _evaluate_pii_tool_args(state, pack, call_id, findings, rule_verdicts)
+
     # R-024: CALL_TIMING - call started outside hours
     _evaluate_call_timing(state, events, pack, call_id, findings, rule_verdicts)
 
@@ -144,3 +149,38 @@ def _evaluate_rules(
             rule_verdicts[rule.spec.id] = "PASS"
 
     return findings, rule_verdicts
+
+
+def _evaluate_pii_tool_args(
+    state: Any,
+    pack: Any,
+    call_id: str,
+    findings: list[Any],
+    rule_verdicts: dict[str, Any],
+) -> None:
+    """Evaluate R-013 PII_IN_TOOL_ARGS."""
+    rule = next((r for r in pack.rules if r.spec.id == "R-013"), None)
+    if rule is None:
+        return
+    for call_ref, args in state.tool_call_args.items():
+        matches = _detect_pii_tool_args(args)
+        if matches:
+            for idx, m in enumerate(matches):
+                findings.append(
+                    Finding.create(
+                        call_id=call_id,
+                        rule_id="R-013",
+                        rule_name=rule.spec.name,
+                        rule_version=rule.spec.version,
+                        severity=rule.spec.severity,
+                        kind=rule.spec.kind,
+                        status="VIOLATION",
+                        seq=0,
+                        emitted_at_event_index=0,
+                        evidence=m.evidence,
+                        evidence_key=f"R-013:{call_ref}:{idx}",
+                        pack_hash=pack.pack.pack_hash,
+                        span=m.span,
+                    )
+                )
+                rule_verdicts["R-013"] = "VIOLATION"

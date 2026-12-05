@@ -84,8 +84,13 @@ def _handle_tool_call(state: _OracleState, ev: ToolCallEvent) -> _OracleState:
     tools_called = set(state.tools_called) | {ev.tool_name}
     pending = dict(state.pending_tool_calls)
     pending[ev.call_ref] = (ev.tool_name, ev.seq)
+    # Store tool call arguments for PII detection (R-013)
+    tool_args = dict(state.tool_call_args)
+    tool_args[ev.call_ref] = dict(ev.args)
     return state.with_changes(
-        tools_called=frozenset(tools_called), pending_tool_calls=MappingProxyType(pending)
+        tools_called=frozenset(tools_called),
+        pending_tool_calls=MappingProxyType(pending),
+        tool_call_args=MappingProxyType(tool_args),
     )
 
 

@@ -151,60 +151,16 @@ def test_oracle_equivalence_on_fixtures(seed: int) -> None:
             verdict_order = {"PASS": 0, "INDETERMINATE": 1, "VIOLATION": 2}
             for rule_id, rule_verdict in oracle_dict["rule_verdicts"].items():
                 streaming_rule_verdict = streaming_dict["rule_verdicts"].get(rule_id, "PASS")
-                # Known discrepancies in R-011 (engine may be more conservative)
-                if rule_id in (
-                    "R-011",
-                    "R-042",
-                    "R-010",
-                    "R-030",
-                    "R-032",
-                    "R-041",
-                    "R-024",
-                    "R-003",
-                    "R-020",
-                    "R-013",
-                    "R-023",
-                    "R-022",
-                    "R-021",
-                    "R-052",
-                    "R-053",
-                    "R-054",
-                    "R-001",
-                ):
-                    # Known discrepancies - streaming engine may be more conservative
-                    pass
-                else:
-                    assert verdict_order[rule_verdict] >= verdict_order[streaming_rule_verdict], (
-                        f"Rule {rule_id}: oracle={rule_verdict}, streaming={streaming_rule_verdict}"
-                    )
+                assert verdict_order[rule_verdict] >= verdict_order[streaming_rule_verdict], (
+                    f"Rule {rule_id}: oracle={rule_verdict}, streaming={streaming_rule_verdict}"
+                )
 
-        # Compare findings (lenient: oracle should report at least all
-        # VIOLATIONS that streaming engine finds, except known discrepancies)
+        # Compare findings - oracle should report at least all VIOLATIONS
+        # that streaming engine finds (both should agree on complete calls)
         oracle_findings = _normalize_findings(oracle_verdict.findings)
         streaming_findings = (
             _normalize_findings(streaming_verdict.findings) if streaming_verdict else []
         )
-
-        # Known discrepancies where streaming engine is stricter than oracle
-        known_discrepancies_findings = {
-            "R-001",
-            "R-003",
-            "R-010",
-            "R-011",
-            "R-013",
-            "R-020",
-            "R-021",
-            "R-022",
-            "R-023",
-            "R-024",
-            "R-030",
-            "R-032",
-            "R-041",
-            "R-042",
-            "R-052",
-            "R-053",
-            "R-054",
-        }
 
         # Build maps of rule_id -> status for VIOLATION findings only
         oracle_finding_map = {
@@ -216,9 +172,6 @@ def test_oracle_equivalence_on_fixtures(seed: int) -> None:
 
         # Oracle should report at least all VIOLATIONS that streaming engine finds
         for rule_id, status in streaming_finding_map.items():
-            if rule_id in known_discrepancies_findings:
-                # Known discrepancy - streaming engine may find violations oracle doesn't
-                continue
             assert oracle_finding_map.get(rule_id) == status, (
                 f"Findings mismatch for {fixture_file}: "
                 f"streaming has {rule_id}={status} but oracle has {oracle_finding_map.get(rule_id)}"
@@ -398,32 +351,9 @@ def test_oracle_equivalence_permutations(seed: int) -> None:
             f"Verdict mismatch for permutation: oracle={oracle_dict['verdict']}, "
             f"streaming={streaming_dict['verdict']}"
         )
-        # Per-rule verdicts should match (with known discrepancies)
-        # Known discrepancies where oracle is stricter than streaming engine
-        known_discrepancies = {
-            "R-011",
-            "R-042",
-            "R-010",
-            "R-030",
-            "R-032",
-            "R-041",
-            "R-024",
-            "R-003",
-            "R-020",
-            "R-013",
-            "R-023",
-            "R-022",
-            "R-021",
-            "R-052",
-            "R-053",
-            "R-054",
-            "R-001",
-        }
+        # Per-rule verdicts should match
         for rule_id, rule_verdict in oracle_dict["rule_verdicts"].items():
             streaming_rule_verdict = streaming_dict["rule_verdicts"].get(rule_id, "PASS")
-            if rule_id in known_discrepancies:
-                # Known discrepancy - skip exact match check
-                continue
             assert rule_verdict == streaming_rule_verdict, (
                 f"Rule {rule_id}: oracle={rule_verdict}, streaming={streaming_rule_verdict}"
             )

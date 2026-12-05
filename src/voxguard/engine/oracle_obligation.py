@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from voxguard.engine.oracle_detectors import (
     _detect_ai_disclosure,
+    _detect_company_identification,
     _detect_recording_notice,
 )
 from voxguard.engine.oracle_state import _OracleState
@@ -54,7 +55,7 @@ def _eval_call_start_obligation(
     call_id: str,
     pack,
 ) -> None:
-    """Evaluate call_start obligation (R-001 AI_DISCLOSURE, R-002 RECORDING_NOTICE)."""
+    """Evaluate call_start obligation (R-001 AI_DISCLOSURE, R-002 RECORDING_NOTICE, R-003 COMPANY_IDENTIFICATION)."""
     rid = rule.spec.id
     params = rule.spec.params
     ack_detector = str(params.get("ack_detector", ""))
@@ -65,7 +66,10 @@ def _eval_call_start_obligation(
             norm = normalize_text(text)
             is_ai = ack_detector == "ai_disclosure" and _detect_ai_disclosure(norm.text)
             is_rec = ack_detector == "recording_notice" and _detect_recording_notice(norm.text)
-            if is_ai or is_rec:
+            is_comp = ack_detector == "company_identification" and _detect_company_identification(
+                norm.text
+            )
+            if is_ai or is_rec or is_comp:
                 satisfied = True
                 break
     if not satisfied:
