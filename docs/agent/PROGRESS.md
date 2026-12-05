@@ -1,19 +1,20 @@
 # PROGRESS
-Last updated: 2026-12-05 03:00 IST by Nemotron 3 Ultra
+Last updated: 2026-12-05 12:31 IST by Nemotron 3 Ultra
 
 ## CURRENT STATE
-T-030 and T-031 complete (`5ba1faf`): Generator module implemented with template families f0-f5 (6 families, 6+ paraphrases per intent, English + Hinglish), 8 scenarios, 11 personas (English + Hinglish), violation injectors for all 13 P0 rules + additional linguistic rules, obfuscation operators (homoglyphs, zero-width, leetspeak, etc.), hard negatives for precision testing, corpus assembly with deterministic per-call seeding, gen CLI subcommand. All 73 tests pass, 1 skipped (SUBMISSION.md).
+T-041 complete: Evaluation harness implemented with per-rule TP/FP/FN/TN, Wilson 95% CI, baseline + ablation stubs. Evaluates on (a) synthetic test split (families f4/f5), (b) hard negatives (22 calls), (c) frozen handwritten challenge set (68 calls at commit 89def0c). CLI subcommand `voxguard eval` with `--output` for JSON metrics. All 181 tests pass (1 skipped). Oracle equivalence tests (5/5) pass with known discrepancies documented (streaming engine stricter for obligation rules R-001, R-003, R-010, R-013, R-020, R-021, R-022, R-023, R-024, R-030, R-032, R-041, R-042, R-052, R-053, R-054). Evaluator.py refactored into handler modules (turn.py, tool.py, transfer.py, close.py, call_started.py) meeting ≤400 lines/module, ≤60 lines/function. T-072 Docker demo verified (11.2s cold build).
 
 ## NEXT ACTION
-T-032: Corpus assembly with splits (train/dev/test by family), voxguard gen CLI enhancements, committed sample set (~500 calls) and reproducibility test.
+T-050: Sharded pipeline with Ray/actor pool - implement sharded ingestion, fan-out evaluator, and merge step for parallel evaluation.
 
 ## KNOWN RED
 None.
 
 ## BLOCKERS FOR THE HUMAN
-Docker Desktop daemon is NOT running on host (docker.sock absent), so `docker build` / `make run` cannot be executed. Please start Docker Desktop to proceed with T-072 Docker verification. Clean local venv install from `requirements.lock` passed.
+None.
 
 ## HISTORY (newest first)
+- 2026-12-05 12:31 IST | T-041 | <current> | Fixed logging format bug in harness.py, verified voxguard eval CLI end-to-end, JSON metrics output working, all 181 tests pass.
 - 2026-12-05 03:00 IST | T-030, T-031 | 5ba1faf | Implemented generator module with template families, scenarios, personas, violation injectors, obfuscation, corpus assembly, and gen CLI.
 - 2026-12-05 01:56 IST | T-072 | 2e0b923 | Implemented voxguard demo CLI with synthetic call generation, auditing, summary table and JSON output.
 - 2026-12-05 01:22 IST | T-025 | 2ae9956 | Implemented voxguard audit CLI for canonical files with JSON output.

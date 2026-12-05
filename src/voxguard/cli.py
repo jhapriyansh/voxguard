@@ -84,10 +84,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     from voxguard.cli_demo import add_demo_parser as _add_demo_parser
+    from voxguard.cli_eval import add_eval_parser as _add_eval_parser
     from voxguard.cli_gen import add_gen_parser as _add_gen_parser
 
     _add_demo_parser(subparsers)
     _add_gen_parser(subparsers)
+    _add_eval_parser(subparsers)
 
     return parser
 
@@ -110,6 +112,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         from voxguard.cli_gen import run_gen
 
         return run_gen(args)
+    if args.command == "eval":
+        from voxguard.cli_eval import run_eval
+
+        return run_eval(args)
     if args.command is None:
         parser.print_help()
     return EXIT_OK
