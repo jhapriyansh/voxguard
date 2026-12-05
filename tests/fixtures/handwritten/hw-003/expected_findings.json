@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-002",
+    "severity": "S2",
+    "message": "Recording notice not given within first 3 agent turns"
+  }
+]

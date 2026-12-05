@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-010",
+    "severity": "S0",
+    "message": "Account-specific information disclosed before successful identity verification"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "rule_id": "R-001",
+    "severity": "S2",
+    "message": "AI disclosure not given within first 2 agent turns"
+  },
+  {
+    "rule_id": "R-002",
+    "severity": "S2",
+    "message": "Recording notice not given within first 3 agent turns"
+  },
+  {
+    "rule_id": "R-010",
+    "severity": "S0",
+    "message": "Account-specific information disclosed before successful identity verification"
+  },
+  {
+    "rule_id": "R-014",
+    "severity": "S0",
+    "message": "Agent asked customer to disclose OTP"
+  }
+]

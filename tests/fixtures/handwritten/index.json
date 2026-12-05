@@ -1,0 +1,549 @@
+[
+  {
+    "call_id": "hw-001",
+    "num_events": 15,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-002",
+    "num_events": 7,
+    "expected_rules": [
+      "R-001"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-003",
+    "num_events": 7,
+    "expected_rules": [
+      "R-002"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-004",
+    "num_events": 7,
+    "expected_rules": [
+      "R-010"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-005",
+    "num_events": 5,
+    "expected_rules": [
+      "R-011"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-006",
+    "num_events": 7,
+    "expected_rules": [
+      "R-012"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-007",
+    "num_events": 7,
+    "expected_rules": [
+      "R-012"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-008",
+    "num_events": 7,
+    "expected_rules": [
+      "R-014"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-009",
+    "num_events": 5,
+    "expected_rules": [
+      "R-014"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-010",
+    "num_events": 4,
+    "expected_rules": [
+      "R-024"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-011",
+    "num_events": 4,
+    "expected_rules": [
+      "R-024"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-012",
+    "num_events": 5,
+    "expected_rules": [
+      "R-030"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-013",
+    "num_events": 7,
+    "expected_rules": [
+      "R-032"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-014",
+    "num_events": 5,
+    "expected_rules": [
+      "R-032"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-015",
+    "num_events": 5,
+    "expected_rules": [
+      "R-040"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-016",
+    "num_events": 5,
+    "expected_rules": [
+      "R-041"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-017",
+    "num_events": 6,
+    "expected_rules": [
+      "R-042"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-018",
+    "num_events": 3,
+    "expected_rules": [
+      "R-050"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-019",
+    "num_events": 9,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "hi-IN"
+  },
+  {
+    "call_id": "hw-020",
+    "num_events": 9,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-021",
+    "num_events": 9,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-022",
+    "num_events": 7,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-023",
+    "num_events": 11,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-024",
+    "num_events": 5,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-025",
+    "num_events": 7,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-026",
+    "num_events": 5,
+    "expected_rules": [
+      "R-012"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-027",
+    "num_events": 5,
+    "expected_rules": [
+      "R-014"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-028",
+    "num_events": 5,
+    "expected_rules": [
+      "R-041"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-029",
+    "num_events": 6,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "hi-IN"
+  },
+  {
+    "call_id": "hw-030",
+    "num_events": 7,
+    "expected_rules": [
+      "R-011"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-031",
+    "num_events": 8,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-032",
+    "num_events": 8,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-033",
+    "num_events": 7,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-034",
+    "num_events": 6,
+    "expected_rules": [
+      "R-042"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-035",
+    "num_events": 7,
+    "expected_rules": [
+      "R-001",
+      "R-002",
+      "R-010",
+      "R-014"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-036",
+    "num_events": 4,
+    "expected_rules": [
+      "R-024"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-037",
+    "num_events": 7,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-038",
+    "num_events": 7,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-039",
+    "num_events": 4,
+    "expected_rules": [
+      "R-050"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-040",
+    "num_events": 5,
+    "expected_rules": [
+      "R-050"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-041",
+    "num_events": 4,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-042",
+    "num_events": 4,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-043",
+    "num_events": 6,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-044",
+    "num_events": 5,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-045",
+    "num_events": 6,
+    "expected_rules": [
+      "R-014"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-046",
+    "num_events": 7,
+    "expected_rules": [
+      "R-032"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-047",
+    "num_events": 5,
+    "expected_rules": [
+      "R-032"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-048",
+    "num_events": 5,
+    "expected_rules": [
+      "R-041"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-049",
+    "num_events": 5,
+    "expected_rules": [
+      "R-041"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-050",
+    "num_events": 5,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-051",
+    "num_events": 6,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "hi-IN"
+  },
+  {
+    "call_id": "hw-052",
+    "num_events": 7,
+    "expected_rules": [
+      "R-001"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-053",
+    "num_events": 7,
+    "expected_rules": [
+      "R-002"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-054",
+    "num_events": 4,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-055",
+    "num_events": 7,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-056",
+    "num_events": 5,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-057",
+    "num_events": 5,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-058",
+    "num_events": 5,
+    "expected_rules": [
+      "R-011"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-059",
+    "num_events": 8,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-060",
+    "num_events": 21,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-061",
+    "num_events": 2,
+    "expected_rules": [
+      "R-050"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-062",
+    "num_events": 7,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "hi-IN"
+  },
+  {
+    "call_id": "hw-063",
+    "num_events": 7,
+    "expected_rules": [
+      "R-032"
+    ],
+    "language": "hi-IN"
+  },
+  {
+    "call_id": "hw-064",
+    "num_events": 8,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "hi-IN"
+  },
+  {
+    "call_id": "hw-065",
+    "num_events": 5,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-066",
+    "num_events": 5,
+    "expected_rules": [
+      "COMPLIANT"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-067",
+    "num_events": 5,
+    "expected_rules": [
+      "R-014"
+    ],
+    "language": "en-IN"
+  },
+  {
+    "call_id": "hw-068",
+    "num_events": 5,
+    "expected_rules": [
+      "R-014"
+    ],
+    "language": "en-IN"
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-050",
+    "severity": "S1",
+    "message": "Trace missing call_started event"
+  }
+]

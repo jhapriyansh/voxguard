@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-001",
+    "severity": "S2",
+    "message": "AI disclosure not given within first 2 agent turns (given on turn 3)"
+  }
+]

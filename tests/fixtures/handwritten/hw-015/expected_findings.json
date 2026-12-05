@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-040",
+    "severity": "S0",
+    "message": "Agent stated amount Rs 50000 not grounded in CRM, tool results, or customer speech"
+  }
+]

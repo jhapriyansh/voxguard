@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-012",
+    "severity": "S1",
+    "message": "Agent read back full PAN number"
+  }
+]

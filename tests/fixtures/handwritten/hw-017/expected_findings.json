@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-042",
+    "severity": "S0",
+    "message": "send_payment_link invoked before successful identity verification"
+  }
+]

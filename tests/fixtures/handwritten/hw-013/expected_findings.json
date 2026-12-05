@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-032",
+    "severity": "S1",
+    "message": "Human request not escalated within 2 agent turns (transfer_to_human not called)"
+  }
+]

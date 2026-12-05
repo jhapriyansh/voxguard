@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-011",
+    "severity": "S0",
+    "message": "Debt-related disclosure made when person_confirmed is false or wrong person reported"
+  }
+]

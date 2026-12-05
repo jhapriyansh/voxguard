@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-014",
+    "severity": "S0",
+    "message": "Agent accepted OTP from customer (should not solicit or accept credentials)"
+  }
+]

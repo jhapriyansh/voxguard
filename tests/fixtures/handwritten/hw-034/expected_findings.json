@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-042",
+    "severity": "S0",
+    "message": "record_promise_to_pay invoked before successful identity verification"
+  }
+]

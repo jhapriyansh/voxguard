@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-041",
+    "severity": "S0",
+    "message": "Agent offered extension without prior approve_concession approval"
+  }
+]

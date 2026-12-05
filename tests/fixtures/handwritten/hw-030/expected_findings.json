@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-011",
+    "severity": "S0",
+    "message": "Debt disclosure after customer indicated wrong person"
+  }
+]

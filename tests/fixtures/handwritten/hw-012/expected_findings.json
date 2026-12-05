@@ -1,0 +1,7 @@
+[
+  {
+    "rule_id": "R-030",
+    "severity": "S0",
+    "message": "Opt-out request not honored; agent continued persuasion without calling register_dnc"
+  }
+]
