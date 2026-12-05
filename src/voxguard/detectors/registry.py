@@ -156,8 +156,10 @@ class DetectorRegistry:
 
 def build_default_registry() -> DetectorRegistry:
     """Construct a DetectorRegistry populated with all built-in detectors."""
+    from voxguard.detectors.lexical import register_lexical_detectors
     from voxguard.detectors.structural import register_structural_detectors
 
     registry = DetectorRegistry()
     register_structural_detectors(registry)
+    register_lexical_detectors(registry)
     return registry

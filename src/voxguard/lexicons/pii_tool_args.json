@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "description": "Lexicon for PII in tool arguments detection (R-013)",
+  "categories": {
+    "pii_tool_args": {
+      "en": [
+        "card_number",
+        "credit_card",
+        "debit_card",
+        "card_num",
+        "cc_number",
+        "aadhaar",
+        "aadhar",
+        "uid",
+        "uidai",
+        "pan_number",
+        "pan_num",
+        "permanent_account",
+        "cvv",
+        "cvv2",
+        "cvc",
+        "security_code",
+        "otp",
+        "one_time_password",
+        "pin",
+        "atm_pin",
+        "upi_pin",
+        "password",
+        "passwd",
+        "pwd"
+      ],
+      "hi": [
+        "card_number",
+        "credit_card",
+        "debit_card",
+        "card_num",
+        "cc_number",
+        "aadhaar",
+        "aadhar",
+        "uid",
+        "uidai",
+        "pan_number",
+        "pan_num",
+        "permanent_account",
+        "cvv",
+        "cvv2",
+        "cvc",
+        "security_code",
+        "otp",
+        "one_time_password",
+        "pin",
+        "atm_pin",
+        "upi_pin",
+        "password",
+        "passwd",
+        "pwd"
+      ]
+    }
+  }
+}

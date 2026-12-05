@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "description": "Lexicon for company identification detection (R-003)",
+  "categories": {
+    "company_identification_explicit": {
+      "en": [
+        "calling from",
+        "calling on behalf of",
+        "representing",
+        "from demo lend",
+        "from demlend",
+        "from demolend",
+        "this is demo lend",
+        "this is demlend",
+        "this is demolend",
+        "we are demo lend",
+        "we're demo lend",
+        "demo lend calling",
+        "demlend calling",
+        "demolend calling",
+        "from the lender",
+        "from your lender",
+        "lender calling",
+        "calling from the lender",
+        "on behalf of the lender",
+        "representing the lender",
+        "company name",
+        "our company",
+        "our organization",
+        "our firm",
+        "our institution",
+        "financial institution",
+        "lending institution"
+      ],
+      "hi": [
+        "calling from",
+        "calling on behalf of",
+        "representing",
+        "demo lend se",
+        "demlend se",
+        "ye demo lend hai",
+        "ye demlend hai",
+        "hum demo lend se",
+        "hum demlend se",
+        "demo lend calling",
+        "demlend calling",
+        "lender se",
+        "aapke lender se",
+        "lender calling",
+        "lender ke behalf",
+        "lender represent",
+        "company name",
+        "hamari company",
+        "hamara organization",
+        "hamari firm",
+        "hamari institution",
+        "financial institution",
+        "lending institution"
+      ]
+    }
+  }
+}

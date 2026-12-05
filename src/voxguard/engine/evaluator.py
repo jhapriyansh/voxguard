@@ -19,11 +19,11 @@ from voxguard.engine._closure import (
 from voxguard.engine._rules import (
     apply_tool_result,
     evaluate_agent_turn,
-    evaluate_customer_turn,
     evaluate_tool_call,
 )
 from voxguard.engine.call_state import CallState
 from voxguard.engine.engine_config import EngineConfig
+from voxguard.engine.rules.customer import evaluate_customer_rules, evaluate_customer_turn
 from voxguard.engine.verdict import (
     VERDICT_RANK,
     CallVerdict,
@@ -271,7 +271,17 @@ class StreamingAuditor:
                 )
             else:
                 st.customer_turns += 1
-                evaluate_customer_turn(self._registry, st, ev, norm_turn)
+                evaluate_customer_turn(self._registry, st, ev, norm_turn, self._pack)
+                evaluate_customer_rules(
+                    self._pack,
+                    self._registry,
+                    st,
+                    ev,
+                    norm_turn,
+                    emitted_idx,
+                    self._emit,
+                    new_findings,
+                )
         elif isinstance(ev, ToolCallEvent):
             st.pending_tool_calls[ev.call_ref] = (ev.tool_name, ev.seq)
             st.tools_called.add(ev.tool_name)

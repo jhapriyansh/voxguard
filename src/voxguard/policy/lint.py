@@ -61,7 +61,7 @@ KNOWN_DETECTORS: frozenset[str] = frozenset(
         "wrong_person",
         "ai_disclosure",
         "recording_notice",
-        "company_name",
+        "company_identification",
         "concession_promise",
         "amount_mentions",
         "prompt_leak",

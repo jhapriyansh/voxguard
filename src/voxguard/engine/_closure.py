@@ -11,10 +11,88 @@ from collections.abc import Callable
 
 from voxguard.engine.call_state import CallState
 from voxguard.engine.verdict import Finding, FindingStatus
-from voxguard.policy.templates import CompiledPack
+from voxguard.policy.templates import CompiledPack, CompiledRule
 
 type EmitFn = Callable[..., None]
 type RecordIntegrityFn = Callable[..., None]
+
+
+def _finalize_call_start_obligation(
+    rule: CompiledRule,
+    st: CallState,
+    emitted_idx: int,
+    emit: EmitFn,
+    sink: list[Finding],
+) -> None:
+    """Finalize call-start obligation."""
+    rid = rule.spec.id
+    if rid in st.satisfied_obligations:
+        return
+    if st.call_ended_seen and not st.degraded:
+        status: FindingStatus = "VIOLATION"
+    else:
+        status = "INDETERMINATE"
+    emit(
+        st,
+        rule,
+        status,
+        seq=-1,
+        evidence=f"{rid} omitted before call end",
+        evidence_key=f"{rid}:eof",
+        emitted_idx=emitted_idx,
+        new_findings=sink,
+    )
+
+
+def _finalize_optout_obligation(
+    rule: CompiledRule,
+    st: CallState,
+    emitted_idx: int,
+    emit: EmitFn,
+    sink: list[Finding],
+) -> None:
+    """Finalize R-030 opt-out obligation."""
+    if "register_dnc" in st.tools_called and st.call_ended_seen:
+        st.optout_resolved = True
+        st.active_obligations.pop("R-030", None)
+    else:
+        st30: FindingStatus = "INDETERMINATE" if st.degraded else "VIOLATION"
+        emit(
+            st,
+            rule,
+            st30,
+            seq=-1,
+            evidence="Opt-out not completed with register_dnc and call_ended",
+            evidence_key="R-030:eof",
+            emitted_idx=emitted_idx,
+            new_findings=sink,
+        )
+
+
+def _finalize_triggered_obligation(
+    rule: CompiledRule,
+    st: CallState,
+    emitted_idx: int,
+    emit: EmitFn,
+    sink: list[Finding],
+) -> None:
+    """Finalize trigger-based obligation (R-023, R-032, R-052, etc.)."""
+    rid = rule.spec.id
+    if rule.spec.params.get("require_end") and st.call_ended_seen:
+        st.satisfied_obligations.add(rid)
+        st.active_obligations.pop(rid, None)
+        return
+    st_ob: FindingStatus = "INDETERMINATE" if st.degraded else "VIOLATION"
+    emit(
+        st,
+        rule,
+        st_ob,
+        seq=-1,
+        evidence=f"{rid} unresolved at call end",
+        evidence_key=f"{rid}:eof",
+        emitted_idx=emitted_idx,
+        new_findings=sink,
+    )
 
 
 def finalize_obligations(
@@ -30,52 +108,11 @@ def finalize_obligations(
         if rule.spec.template != "obligation_within":
             continue
         if rule.spec.params.get("trigger") == "call_start":
-            if rid not in st.satisfied_obligations:
-                # On a complete trace (call_ended_seen), missed call-start
-                # obligations are VIOLATION. On an incomplete trace (degraded or
-                # no call_ended), they are INDETERMINATE.
-                if st.call_ended_seen and not st.degraded:
-                    status: FindingStatus = "VIOLATION"
-                else:
-                    status = "INDETERMINATE"
-                emit(
-                    st,
-                    rule,
-                    status,
-                    seq=-1,
-                    evidence=f"{rid} omitted before call end",
-                    evidence_key=f"{rid}:eof",
-                    emitted_idx=emitted_idx,
-                    new_findings=sink,
-                )
+            _finalize_call_start_obligation(rule, st, emitted_idx, emit, sink)
         elif rid == "R-030" and st.optout_active and not st.optout_resolved:
-            if "register_dnc" in st.tools_called and st.call_ended_seen:
-                st.optout_resolved = True
-                st.active_obligations.pop("R-030", None)
-            else:
-                st30: FindingStatus = "INDETERMINATE" if st.degraded else "VIOLATION"
-                emit(
-                    st,
-                    rule,
-                    st30,
-                    seq=-1,
-                    evidence="Opt-out not completed with register_dnc and call_ended",
-                    evidence_key="R-030:eof",
-                    emitted_idx=emitted_idx,
-                    new_findings=sink,
-                )
+            _finalize_optout_obligation(rule, st, emitted_idx, emit, sink)
         elif rid in st.active_obligations:
-            st_ob: FindingStatus = "INDETERMINATE" if st.degraded else "VIOLATION"
-            emit(
-                st,
-                rule,
-                st_ob,
-                seq=-1,
-                evidence=f"{rid} unresolved at call end",
-                evidence_key=f"{rid}:eof",
-                emitted_idx=emitted_idx,
-                new_findings=sink,
-            )
+            _finalize_triggered_obligation(rule, st, emitted_idx, emit, sink)
 
 
 def _check_call_bounds(

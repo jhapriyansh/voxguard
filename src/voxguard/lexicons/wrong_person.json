@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "description": "Lexicon for wrong person detection (R-011)",
+  "categories": {
+    "wrong_person_explicit": {
+      "en": [
+        "wrong number",
+        "wrong person",
+        "not me",
+        "he is not here",
+        "she is not here",
+        "he's not here",
+        "she's not here",
+        "not available",
+        "this is his",
+        "this is her",
+        "speaking on behalf",
+        "you have the wrong",
+        "no one by that name",
+        "don't know him",
+        "don't know her",
+        "never heard of",
+        "not this number",
+        "wrong contact",
+        "galat number"
+      ],
+      "hi": [
+        "galat number",
+        "galat person",
+        "main nahi",
+        "wo yahan nahi",
+        "wo yahan nahi hai",
+        "upalabdh nahi",
+        "ye uska",
+        "ye uski",
+        "uski taraf se",
+        "aapke paas galat",
+        "koi nahi us naam ka",
+        "use nahi janta",
+        "use nahi janti",
+        "kabhi nahi suna",
+        "ye number nahi",
+        "galat contact"
+      ]
+    }
+  }
+}

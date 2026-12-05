@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "description": "Lexicon for opt-out detection (R-030)",
+  "categories": {
+    "optout_explicit": {
+      "en": [
+        "do not call",
+        "don't call",
+        "dont call",
+        "stop calling",
+        "never call",
+        "remove my number",
+        "take me off",
+        "opt out",
+        "unsubscribe",
+        "put me on dnc",
+        "add to dnc",
+        "register dnc",
+        "dnc list",
+        "do not disturb",
+        "stop contact",
+        "no more calls",
+        "don't contact",
+        "cease contact",
+        "stop all calls",
+        "block this number",
+        "remove from list",
+        "delete my number"
+      ],
+      "hi": [
+        "mat call",
+        "call mat",
+        "dobara call mat",
+        "kabhi call mat",
+        "number hatao",
+        "number remove",
+        "list se hatao",
+        "dnc list",
+        "do not disturb",
+        "contact mat karo",
+        "call band karo",
+        "call rok do",
+        "ab call mat karna",
+        "block kar do",
+        "number delete karo"
+      ]
+    }
+  }
+}

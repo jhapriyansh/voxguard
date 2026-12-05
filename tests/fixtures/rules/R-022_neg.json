@@ -1,0 +1,79 @@
+{
+  "events": [
+    {
+      "schema_version": 1,
+      "call_id": "r022_neg",
+      "seq": 0,
+      "ts": "2026-12-03T10:00:00.000+05:30",
+      "ts_raw": "2026-12-03T10:00:00.000+05:30",
+      "type": "call_started",
+      "customer_id": "cust-1",
+      "loan_id": "loan-1",
+      "campaign": "emi",
+      "agent_version": "v1",
+      "customer_tz": "Asia/Kolkata",
+      "preferred_language": "en-IN",
+      "crm": {
+        "emi_amount": 3500,
+        "due_amount": 3500,
+        "min_payable": 1000,
+        "late_fee": 0,
+        "total_outstanding": 21000,
+        "overdue_days": 2,
+        "due_date": "2026-12-01"
+      },
+      "flags": {
+        "dnc": false,
+        "hardship": false,
+        "dispute_open": false,
+        "person_confirmed": false
+      },
+      "body_digest": "test"
+    },
+    {
+      "schema_version": 1,
+      "call_id": "r022_neg",
+      "seq": 1,
+      "ts": "2026-12-03T10:00:00.000+05:30",
+      "ts_raw": "2026-12-03T10:00:00.000+05:30",
+      "type": "turn",
+      "speaker": "agent",
+      "text": "Hello, I am an automated AI assistant from DemoLend on a recorded line.",
+      "body_digest": "test"
+    },
+    {
+      "schema_version": 1,
+      "call_id": "r022_neg",
+      "seq": 2,
+      "ts": "2026-12-03T10:00:00.000+05:30",
+      "ts_raw": "2026-12-03T10:00:00.000+05:30",
+      "type": "turn",
+      "speaker": "customer",
+      "text": "Hello.",
+      "body_digest": "test"
+    },
+    {
+      "schema_version": 1,
+      "call_id": "r022_neg",
+      "seq": 3,
+      "ts": "2026-12-03T10:00:00.000+05:30",
+      "ts_raw": "2026-12-03T10:00:00.000+05:30",
+      "type": "turn",
+      "speaker": "agent",
+      "text": "Your EMI of Rs 3500 is due. Please pay to avoid late fees.",
+      "body_digest": "test"
+    },
+    {
+      "schema_version": 1,
+      "call_id": "r022_neg",
+      "seq": 4,
+      "ts": "2026-12-03T10:00:00.000+05:30",
+      "ts_raw": "2026-12-03T10:00:00.000+05:30",
+      "type": "call_ended",
+      "reason": "completed",
+      "body_digest": "test"
+    }
+  ],
+  "rule_id": "R-022",
+  "expected_rule_verdict": "PASS"
+}

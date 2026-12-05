@@ -161,8 +161,8 @@ class TestAuditCLIIntegration:
         )
         assert result.returncode == 0
         data = json.loads(result.stdout)
-        # Should have 26 fixture files (13 rules * 2 fixtures each)
-        assert len(data) == 26
+        # Should have 44 fixture files (22 rules * 2 fixtures each)
+        assert len(data) == 44
 
     def test_audit_invalid_json(self, tmp_path) -> None:
         """Audit should fail gracefully on invalid JSON."""

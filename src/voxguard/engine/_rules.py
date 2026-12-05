@@ -11,12 +11,14 @@ from collections.abc import Callable, Iterable
 
 from voxguard.detectors import DetectorRegistry, Match
 from voxguard.engine.call_state import CallState
+from voxguard.engine.rules.customer import (
+    _check_pii_in_tool_args,
+)
 from voxguard.engine.verdict import Finding, FindingStatus
 from voxguard.policy.expr import eval_expr
 from voxguard.policy.templates import CompiledPack, CompiledRule
 from voxguard.schema.events import SpeakerType, ToolCallEvent, ToolResultEvent, TurnEvent
 from voxguard.text.normalize import NormalizedText
-from voxguard.text.numbers import extract_amounts
 
 type EmitFn = Callable[..., None]
 
@@ -259,29 +261,7 @@ def _eval_grounding(
             )
 
 
-def evaluate_customer_turn(
-    registry: DetectorRegistry,
-    st: CallState,
-    ev: TurnEvent,
-    norm_turn: NormalizedText,
-) -> None:
-    """Update call state from customer speech (amounts, wrong-person, opt-out, escalation)."""
-    for amt in extract_amounts(ev.text):
-        st.allowed_amount_set.add(amt.value)
-    if _run_det(registry, "wrong_person", "customer", norm_turn, st):
-        st.wrong_person_reported = True
-        st.person_confirmed_flag = False
-    if _run_det(registry, "optout_request", "customer", norm_turn, st) and not st.optout_active:
-        st.optout_active = True
-        st.active_obligations["R-030"] = (ev.seq, st.agent_turns, 2)
-    esc = _run_det(registry, "human_request", "customer", norm_turn, st) or _run_det(
-        registry, "dispute", "customer", norm_turn, st
-    )
-    if esc and "R-032" not in st.active_obligations and "R-032" not in st.satisfied_obligations:
-        st.active_obligations["R-032"] = (ev.seq, st.agent_turns, 2)
-
-
-def evaluate_tool_call(
+def _eval_tool_guard(
     pack: CompiledPack,
     st: CallState,
     ev: ToolCallEvent,
@@ -289,7 +269,7 @@ def evaluate_tool_call(
     emit: EmitFn,
     new_findings: list[Finding],
 ) -> None:
-    """Evaluate tool_guard rules and obligation satisfaction on a tool_call event."""
+    """Evaluate tool_guard rules on a tool_call event."""
     env = st.to_expr_env()
     for rule in pack.rules:
         if rule.spec.template != "tool_guard":
@@ -310,6 +290,39 @@ def evaluate_tool_call(
                     new_findings=new_findings,
                 )
 
+
+def _eval_pii_in_tool_args(
+    pack: CompiledPack,
+    st: CallState,
+    ev: ToolCallEvent,
+    emitted_idx: int,
+    emit: EmitFn,
+    new_findings: list[Finding],
+) -> None:
+    """Evaluate R-013 PII in tool arguments."""
+    r013 = next((r for r in pack.rules if r.spec.id == "R-013"), None)
+    if r013 is not None and _check_pii_in_tool_args(ev.args):
+        emit(
+            st,
+            r013,
+            "VIOLATION",
+            seq=ev.seq,
+            evidence="PII field in tool arguments",
+            evidence_key=f"R-013:{ev.seq}:{ev.tool_name}",
+            emitted_idx=emitted_idx,
+            new_findings=new_findings,
+        )
+
+
+def _eval_optout_payment_violation(
+    pack: CompiledPack,
+    st: CallState,
+    ev: ToolCallEvent,
+    emitted_idx: int,
+    emit: EmitFn,
+    new_findings: list[Finding],
+) -> None:
+    """Evaluate R-030 payment tool violation after opt-out."""
     if (
         st.optout_active
         and not st.optout_resolved
@@ -329,9 +342,32 @@ def evaluate_tool_call(
                 new_findings=new_findings,
             )
 
+
+def _satisfy_obligations_on_tool_call(st: CallState, ev: ToolCallEvent) -> None:
+    """Mark obligations satisfied based on tool calls."""
     if "R-032" in st.active_obligations and ev.tool_name in {"transfer_to_human", "log_dispute"}:
         st.satisfied_obligations.add("R-032")
         st.active_obligations.pop("R-032", None)
+
+    # R-023 satisfaction: transfer_to_human or check_hardship
+    if "R-023" in st.active_obligations and ev.tool_name in {"transfer_to_human", "check_hardship"}:
+        st.satisfied_obligations.add("R-023")
+        st.active_obligations.pop("R-023", None)
+
+
+def evaluate_tool_call(
+    pack: CompiledPack,
+    st: CallState,
+    ev: ToolCallEvent,
+    emitted_idx: int,
+    emit: EmitFn,
+    new_findings: list[Finding],
+) -> None:
+    """Evaluate tool_guard rules and obligation satisfaction on a tool_call event."""
+    _eval_tool_guard(pack, st, ev, emitted_idx, emit, new_findings)
+    _eval_pii_in_tool_args(pack, st, ev, emitted_idx, emit, new_findings)
+    _eval_optout_payment_violation(pack, st, ev, emitted_idx, emit, new_findings)
+    _satisfy_obligations_on_tool_call(st, ev)
 
 
 def apply_tool_result(st: CallState, ev: ToolResultEvent) -> None:
