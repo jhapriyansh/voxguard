@@ -12,10 +12,10 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 from voxguard.engine.verdict import Finding
-from voxguard.policy.templates import CompiledPack, CompiledRule
+from voxguard.policy.templates import CompiledRule
 
 if TYPE_CHECKING:
-    from voxguard.schema.events import CallStartedEvent
+    pass
 
 
 @dataclass(frozen=True, slots=True)
@@ -123,12 +123,16 @@ def _check_daily_limits(
         day_key = call.ts.date().isoformat()
         day_counts[day_key] += 1
         if day_counts[day_key] > max_per_day:
+            evidence = (
+                f"Call {call.call_id} exceeds daily limit "
+                f"({day_counts[day_key]} > {max_per_day} on {day_key})"
+            )
             findings.append(
                 _make_r034_finding(
                     call,
                     rule,
                     pack_hash,
-                    f"Call {call.call_id} exceeds daily limit ({day_counts[day_key]} > {max_per_day} on {day_key})",
+                    evidence,
                     f"R-034:daily:{call.call_id}",
                 )
             )
@@ -142,7 +146,6 @@ def _check_rolling7_limits(
     max_per_7day: int,
 ) -> list[Finding]:
     """Check rolling 7-day call frequency limits."""
-    from datetime import timedelta
 
     findings: list[Finding] = []
     for call in calls:
@@ -231,7 +234,8 @@ def build_customer_histories(
     """Build per-customer call histories from call verdicts.
 
     Args:
-        call_verdicts: List of (call_id, customer_id, ts, dnc_registered, dnc_flag, outcome, rule_verdicts)
+        call_verdicts: List of
+            (call_id, customer_id, ts, dnc_registered, dnc_flag, outcome, rule_verdicts)
 
     Returns:
         List of CustomerCallHistory sorted by customer_id, each with calls sorted by ts.

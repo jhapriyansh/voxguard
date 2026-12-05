@@ -8,6 +8,7 @@ Invariants upheld:
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import multiprocessing as mp
 from multiprocessing.queues import Queue
@@ -109,10 +110,8 @@ class ShardRouter:
             return
         # Send None sentinel to each queue
         for q in self._queues:
-            try:
+            with contextlib.suppress(Exception):
                 q.put(None, timeout=1.0)
-            except Exception:
-                pass
         # Wait for processes to exit
         for proc in self._processes:
             proc.join(timeout=timeout / max(1, self._num_shards))
@@ -122,7 +121,7 @@ class ShardRouter:
         self._started = False
         self._processes.clear()
 
-    def __enter__(self) -> "ShardRouter":
+    def __enter__(self) -> ShardRouter:
         self.start()
         return self
 

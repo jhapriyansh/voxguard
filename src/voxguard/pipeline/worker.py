@@ -6,16 +6,15 @@ findings/verdicts to the SQLite sink. Communicates via multiprocessing.Queue.
 
 from __future__ import annotations
 
-import json
-import multiprocessing as mp
 from multiprocessing.queues import Queue
 from pathlib import Path
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Any
 
 from voxguard.engine import EngineConfig, StreamingAuditor
-from voxguard.policy import compile_pack, load_policy_pack
 from voxguard.pipeline.sink_sqlite import SqliteSink
+from voxguard.policy import compile_pack, load_policy_pack
+from voxguard.policy.templates import CompiledPack
 from voxguard.schema.events import CanonicalEvent
 
 if TYPE_CHECKING:
@@ -30,7 +29,7 @@ def _shard_worker(
     db_path: Path,
     pack_path: Path,
     engine_config: EngineConfig,
-    clock: "Clock | None" = None,
+    clock: Clock | None = None,
     run_id: str = "",
     seed: int = 0,
     extra_config: MappingProxyType[str, Any] | dict[str, Any] | None = None,
@@ -47,7 +46,7 @@ def _shard_worker(
         sink.close()
 
 
-def _init_worker(pack_path: Path, engine_config: EngineConfig, clock: "Clock | None"):
+def _init_worker(pack_path: Path, engine_config: EngineConfig, clock: Clock | None):
     """Load pack and create auditor."""
     pack = compile_pack(load_policy_pack(pack_path))
     auditor = StreamingAuditor(pack, clock=clock, config=engine_config)
@@ -137,7 +136,7 @@ def run_sharded_pipeline(
     pack_path: Path,
     num_shards: int = 4,
     engine_config: EngineConfig | None = None,
-    clock: "Clock | None" = None,
+    clock: Clock | None = None,
     run_id: str = "",
     seed: int = 0,
     queue_maxsize: int = 1000,

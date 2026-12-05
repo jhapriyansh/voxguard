@@ -11,15 +11,16 @@ from __future__ import annotations
 import json
 import sqlite3
 import threading
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, Iterator
+from typing import TYPE_CHECKING, Any
 
 from voxguard.engine.verdict import CallVerdict, Finding
 
 if TYPE_CHECKING:
-    from voxguard.schema.events import CanonicalEvent
+    pass
 
 SCHEMA_VERSION = 1
 
@@ -184,8 +185,7 @@ class SqliteSink:
     def write_call(self, verdict: CallVerdict) -> None:
         """Insert or update call record with final verdict."""
         conn = self._get_conn()
-        crm_json = json.dumps(verdict.rule_verdicts)  # We don't have full CRM in verdict
-        flags_json = "{}"
+        json.dumps(verdict.rule_verdicts)  # We don't have full CRM in verdict
         # We need to extract call_started info from findings or pass separately
         # For now, store what we have in the verdict
         conn.execute(
@@ -311,7 +311,7 @@ class SqliteSink:
             conn.close()
             self._local.conn = None
 
-    def __enter__(self) -> "SqliteSink":
+    def __enter__(self) -> SqliteSink:
         return self
 
     def __exit__(self, exc_type, exc_val, exc_tb) -> None:

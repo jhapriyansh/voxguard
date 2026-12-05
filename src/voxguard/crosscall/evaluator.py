@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
@@ -19,7 +19,7 @@ from voxguard.engine.verdict import CallVerdict, Finding
 from voxguard.policy.templates import CompiledPack, CompiledRule
 
 if TYPE_CHECKING:
-    from voxguard.schema.events import CallStartedEvent
+    pass
 
 
 @dataclass(frozen=True, slots=True)
