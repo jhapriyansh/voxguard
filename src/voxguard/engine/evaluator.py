@@ -16,15 +16,16 @@ from voxguard.engine._closure import (
     finalize_integrity,
     finalize_obligations,
 )
-from voxguard.engine._rules import (
-    apply_tool_result,
-    evaluate_agent_turn,
-    evaluate_tool_call,
-)
 from voxguard.engine.call_state import CallState
 from voxguard.engine.engine_config import EngineConfig
-from voxguard.engine.handlers.call_started import handle_call_started
-from voxguard.engine.rules.customer import evaluate_customer_rules, evaluate_customer_turn
+from voxguard.engine.handlers import (
+    handle_call_ended,
+    handle_call_started,
+    handle_tool_call,
+    handle_tool_result,
+    handle_transfer,
+    handle_turn_event,
+)
 from voxguard.engine.verdict import (
     VERDICT_RANK,
     CallVerdict,
@@ -42,7 +43,6 @@ from voxguard.schema.events import (
     TransferEvent,
     TurnEvent,
 )
-from voxguard.text.normalize import normalize_text
 from voxguard.timeutil import Clock, SystemClock
 
 
@@ -170,6 +170,14 @@ class StreamingAuditor:
         )
         return new_findings
 
+    def _update_timestamps(self, st: CallState, ev: CanonicalEvent) -> None:
+        st.event_count += 1
+        st.synthesized_seq = st.synthesized_seq or ev.synthesized_seq
+        if st.first_ts is None or ev.ts < st.first_ts:
+            st.first_ts = ev.ts
+        if st.last_ts is None or ev.ts > st.last_ts:
+            st.last_ts = ev.ts
+
     def _apply_ready_event(
         self,
         st: CallState,
@@ -177,12 +185,7 @@ class StreamingAuditor:
         emitted_idx: int,
         new_findings: list[Finding],
     ) -> None:
-        st.event_count += 1
-        st.synthesized_seq = st.synthesized_seq or ev.synthesized_seq
-        if st.first_ts is None or ev.ts < st.first_ts:
-            st.first_ts = ev.ts
-        if st.last_ts is None or ev.ts > st.last_ts:
-            st.last_ts = ev.ts
+        self._update_timestamps(st, ev)
 
         if isinstance(ev, CallStartedEvent):
             handle_call_started(
@@ -209,44 +212,24 @@ class StreamingAuditor:
             )
 
         if isinstance(ev, TurnEvent):
-            norm_turn = normalize_text(ev.text)
-            if ev.speaker == "agent":
-                st.agent_turns += 1
-                evaluate_agent_turn(
-                    self._pack,
-                    self._registry,
-                    st,
-                    ev,
-                    norm_turn,
-                    emitted_idx,
-                    self._emit,
-                    new_findings,
-                )
-            else:
-                st.customer_turns += 1
-                evaluate_customer_turn(self._registry, st, ev, norm_turn, self._pack)
-                evaluate_customer_rules(
-                    self._pack,
-                    self._registry,
-                    st,
-                    ev,
-                    norm_turn,
-                    emitted_idx,
-                    self._emit,
-                    new_findings,
-                )
+            handle_turn_event(
+                st,
+                ev,
+                emitted_idx,
+                new_findings,
+                self._pack,
+                self._registry,
+                self._emit,
+                self._rules_by_id,
+            )
         elif isinstance(ev, ToolCallEvent):
-            st.pending_tool_calls[ev.call_ref] = (ev.tool_name, ev.seq)
-            st.tools_called.add(ev.tool_name)
-            evaluate_tool_call(self._pack, st, ev, emitted_idx, self._emit, new_findings)
+            handle_tool_call(st, ev, emitted_idx, new_findings, self._pack, self._emit)
         elif isinstance(ev, ToolResultEvent):
-            apply_tool_result(st, ev)
+            handle_tool_result(st, ev)
         elif isinstance(ev, TransferEvent):
-            if ev.target == "human" and "R-032" in st.active_obligations:
-                st.satisfied_obligations.add("R-032")
-                st.active_obligations.pop("R-032", None)
+            handle_transfer(st, ev)
         elif isinstance(ev, CallEndedEvent):
-            st.call_ended_seen = True
+            handle_call_ended(st, ev)
 
     def _close_call(
         self,
