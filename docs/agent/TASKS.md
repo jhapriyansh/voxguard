@@ -22,7 +22,7 @@ M2: Policy engine and oracle
 M3: Generator, labels, frozen challenge set
 [x] T-030 (5ba1faf) Template families as data files, scenarios and personas (Spec 5.13), deterministic per-call seeding.
 [x] T-031 (5ba1faf) Violation injectors for every rule in 5.9 with ground-truth labels; hard negatives; noise operators.
-[ ] T-032 Corpus assembly with splits (train/dev/test by family), voxguard gen, the committed sample set and its reproducibility test.
+[x] T-032 (d55577e) Corpus assembly with splits (train/dev/test by family), voxguard gen, the committed sample set (50 calls, under 1 MB) and its reproducibility test.
 [ ] T-033 Authoring of the frozen handwritten challenge set (at least 60 calls with expected findings), committed in its own commit BEFORE T-040 starts. Record the commit hash in DECISIONS.md as the freeze point.
 M4: Linguistic tier
 [ ] T-040 Lexical detectors for threat, abuse, misrepresentation, distress, opt-out, human request, dispute, hangup request, wrong person, prompt leak, override attempt, concession promise, credential solicitation, with English and Hinglish lexicons stored as data. Rules R-020, R-021, R-022, R-023, R-052, R-053, R-054, R-013, R-003 implemented with fixtures.
@@ -42,7 +42,7 @@ M6: Durability, chaos, drift
 M7: Server, metrics, report UI
 [ ] T-070 HTTP server with POST /events, /healthz, /metrics (Prometheus text), /api/summary, /admin/reload (lint-gated hot reload).
 [ ] T-071 Static HTML report generator: self-contained, offline, inline SVG, call drill-down with highlighted redacted evidence (Spec 5.15). Screenshot check optional if a headless browser is available; otherwise validate the HTML by parsing and by a smoke test.
-[x] T-072 (2e0b923) voxguard demo orchestration and make run; minimal end-to-end flow (generate, audit, summarize) verified inside Docker with timing. Acceptance: under 180 seconds from a cold build, ideally under 120.
+[x] T-072 (d55577e) voxguard demo orchestration and make run; minimal end-to-end flow (generate, audit, summarize) verified inside Docker with timing. Acceptance: under 180 seconds from a cold build, ideally under 120.
 M8: Benchmarks and profiling
 [ ] T-080 Benchmark runner and environment capture (Spec 5.19 items 1 to 3, 6).
 [ ] T-081 Quality, calibration and chaos benchmarks (items 3 to 5) over multiple seeds (at least 5 seeds, report means and spread).
