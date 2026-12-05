@@ -175,3 +175,15 @@ def compute_body_digest(raw_obj: dict[str, object]) -> str:
     """Return deterministic SHA-256 hex digest of a JSON-compatible event object."""
     canonical = json.dumps(raw_obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def event_to_dict(event: CanonicalEvent) -> dict[str, object]:
+    """Convert a CanonicalEvent to a JSON-serializable dictionary."""
+    if hasattr(event, "__dict__"):
+        data = event.__dict__.copy()
+        # Convert datetime to ISO format string
+        for key, value in data.items():
+            if isinstance(value, datetime):
+                data[key] = value.isoformat()
+        return data
+    return event if isinstance(event, dict) else {}

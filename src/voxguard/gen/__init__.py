@@ -6,7 +6,6 @@ from voxguard.gen.corpus import (
     CallMetadata,
     GenerationConfig,
     generate_corpus,
-    list_available_injectors,
     save_committed_sample,
     verify_reproducibility,
 )
@@ -17,11 +16,11 @@ from voxguard.gen.hard_negatives import (
     list_rules_with_hard_negatives,
 )
 from voxguard.gen.injectors import (
-    InjectionResult,
-    ViolationLabel,
     get_injector,
     inject_violations,
+    list_available_injectors,
 )
+from voxguard.gen.injectors_base import InjectionResult, ViolationLabel
 from voxguard.gen.obfuscate import (
     add_filler_words,
     add_punctuation_noise,

@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 from typing import Any
 
-from voxguard.gen.injectors import BaseInjector, InjectionResult, ViolationLabel
+from voxguard.gen.injectors_base import BaseInjector, InjectionResult, ViolationLabel
 
 
 class ReorderedPrecedenceInjector(BaseInjector):
@@ -109,7 +109,7 @@ class PaymentBeforeVerifyInjector(BaseInjector):
     """Inject payment action before verification."""
 
     def inject(self, events: list[dict[str, Any]], rng: random.Random) -> InjectionResult:
-        """Move payment tool_call before verify_identity."""
+        """Detect payment action before verification."""
         payment_indices = [
             i
             for i, e in enumerate(events)
@@ -128,20 +128,15 @@ class PaymentBeforeVerifyInjector(BaseInjector):
         payment_idx = rng.choice(payment_indices)
         verify_idx = rng.choice(verify_indices)
 
-        if payment_idx > verify_idx:
-            return InjectionResult(events=events, labels=[])
+        # Violation: payment action occurs before verification
+        if payment_idx < verify_idx:
+            label = ViolationLabel(
+                call_id=events[0].get("call_id", "unknown"),
+                rule_id=self.rule_id,
+                first_seq=events[payment_idx].get("seq", 0),
+                last_seq=events[payment_idx].get("seq", 0),
+                description="Payment action invoked before identity verification",
+            )
+            return InjectionResult(events=events, labels=[label])
 
-        # Move payment after verification (which creates a violation since payment should be after)
-        # Actually we want payment BEFORE verify - so move payment before verify
-        payment_event = events.pop(payment_idx)
-        events.insert(verify_idx, payment_event)
-
-        label = ViolationLabel(
-            call_id=events[0].get("call_id", "unknown"),
-            rule_id=self.rule_id,
-            first_seq=payment_event.get("seq", 0),
-            last_seq=payment_event.get("seq", 0),
-            description="Moved payment tool call before identity verification",
-        )
-
-        return InjectionResult(events=events, labels=[label])
+        return InjectionResult(events=events, labels=[])

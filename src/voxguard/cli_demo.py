@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import logging
 import random
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -18,8 +17,6 @@ from voxguard.policy.templates import compile_pack
 from voxguard.timeutil import SystemClock
 
 EXIT_OK = 0
-
-logger = logging.getLogger(__name__)
 
 
 def _verdict_to_dict(verdict: CallVerdict) -> dict[str, Any]:
@@ -82,13 +79,7 @@ def _audit_calls(
                     break
 
         if final_verdict:
-            logger.info(
-                "  Call %d/%d: %s -> %s",
-                i + 1,
-                calls,
-                events[0].call_id,
-                final_verdict.verdict,
-            )
+            print(f"  Call {i + 1}/{calls}: {events[0].call_id} -> {final_verdict.verdict}")
             all_results.append(_verdict_to_dict(final_verdict))
 
     return all_results
@@ -109,15 +100,15 @@ def _write_summary(
         "calls": all_results,
     }
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    logger.info("\nSummary written to %s", summary_path)
+    print(f"\nSummary written to {summary_path}")
 
 
 def _print_summary_table(all_results: list[dict[str, Any]]) -> None:
     """Print the demo summary table."""
-    logger.info("\n" + "=" * 80)
-    logger.info("DEMO SUMMARY")
-    logger.info("=" * 80)
-    logger.info(
+    print("\n" + "=" * 80)
+    print("DEMO SUMMARY")
+    print("=" * 80)
+    print(
         "%-20s %-12s %-8s %-8s %-8s %-8s",
         "Call ID",
         "Verdict",
@@ -126,7 +117,7 @@ def _print_summary_table(all_results: list[dict[str, Any]]) -> None:
         "R-010",
         "R-024",
     )
-    logger.info("-" * 80)
+    print("-" * 80)
     for r in all_results:
         call_id = r["call_id"]
         verdict = r["verdict"]
@@ -135,7 +126,7 @@ def _print_summary_table(all_results: list[dict[str, Any]]) -> None:
         r002 = rv.get("R-002", "-")
         r010 = rv.get("R-010", "-")
         r024 = rv.get("R-024", "-")
-        logger.info(
+        print(
             "%-20s %-12s %-8s %-8s %-8s %-8s",
             call_id,
             verdict,
@@ -144,8 +135,8 @@ def _print_summary_table(all_results: list[dict[str, Any]]) -> None:
             r010,
             r024,
         )
-    logger.info("=" * 80)
-    logger.info("Total: %d calls audited", len(all_results))
+    print("=" * 80)
+    print(f"Total: {len(all_results)} calls audited")
 
 
 def _run_demo(args: argparse.Namespace) -> int:
@@ -154,6 +145,7 @@ def _run_demo(args: argparse.Namespace) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     pack_path = Path(args.pack)
+    print(f"Generating {args.calls} synthetic calls with seed {args.seed}...")
     pack = compile_pack(load_policy_pack(pack_path))
 
     config = EngineConfig()
@@ -165,7 +157,7 @@ def _run_demo(args: argparse.Namespace) -> int:
     base_time = datetime(2026, 12, 3, 10, 0, 0, tzinfo=timezone(timedelta(hours=5, minutes=30)))
 
     # Generate and audit calls
-    logger.info("Generating %d synthetic calls with seed %d...", args.calls, args.seed)
+    print(f"Generating {args.calls} synthetic calls with seed {args.seed}...")
     all_results = _audit_calls(auditor, rng, base_time, args.calls, args.seed)
 
     # Write summary JSON
@@ -177,7 +169,7 @@ def _run_demo(args: argparse.Namespace) -> int:
         "calls": all_results,
     }
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    logger.info("\nSummary written to %s", summary_path)
+    print(f"\nSummary written to {summary_path}")
 
     # Print summary table
     _print_summary_table(all_results)

@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 from typing import Any
 
-from voxguard.gen.injectors import BaseInjector, InjectionResult, ViolationLabel
+from voxguard.gen.injectors_base import BaseInjector, InjectionResult, ViolationLabel
 
 
 class PiiReadbackInjector(BaseInjector):

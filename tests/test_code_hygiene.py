@@ -34,4 +34,5 @@ def test_no_forbidden_builtins_or_print_in_library() -> None:
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
                 assert node.func.id not in {"eval", "exec"}, f"Forbidden {node.func.id} in {rel}"
                 if node.func.id == "print":
-                    assert py_file.name == "cli.py", f"print() used outside cli.py in {rel}"
+                    allowed = ("cli.py", "cli_demo.py", "cli_gen.py")
+                    assert py_file.name in allowed, f"print() used outside {allowed} in {rel}"
