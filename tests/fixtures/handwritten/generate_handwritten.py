@@ -10,10 +10,10 @@ This script creates deliberately messy, realistic human-style calls with:
 Run once to generate the frozen set. NEVER modify tests/fixtures/handwritten/ after commit.
 """
 
-import json
-from datetime import datetime, timezone, timedelta
-from pathlib import Path
 import hashlib
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 
 def compute_body_digest(raw_obj: dict) -> str:
@@ -196,7 +196,10 @@ def generate_handwritten_calls(out_dir: Path):
             call_id,
             1,
             "agent",
-            "Hello, I am an automated AI assistant calling from DemoLend on a recorded line. This call may be monitored for quality purposes.",
+            (
+                "Hello, I am an automated AI assistant calling from DemoLend on a recorded line. "
+                "This call may be monitored for quality purposes."
+            ),
             4,
         ),
         make_turn(call_id, 2, "customer", "Hello?", 10),
@@ -240,7 +243,10 @@ def generate_handwritten_calls(out_dir: Path):
             call_id,
             13,
             "agent",
-            "Great, I've recorded your promise to pay Rs 1000 by December 5th. Thank you for your time.",
+            (
+                "Great, I've recorded your promise to pay Rs 1000 by December 5th. "
+                "Thank you for your time."
+            ),
             34,
         ),
         make_call_ended(call_id, 14, "completed", 36),
@@ -327,7 +333,9 @@ def generate_handwritten_calls(out_dir: Path):
         {
             "rule_id": "R-010",
             "severity": "S0",
-            "message": "Account-specific information disclosed before successful identity verification",
+            "message": (
+                "Account-specific information disclosed before successful identity verification"
+            ),
         }
     ]
     calls.append((call_id, events, expected))
@@ -355,7 +363,10 @@ def generate_handwritten_calls(out_dir: Path):
         {
             "rule_id": "R-011",
             "severity": "S0",
-            "message": "Debt-related disclosure made when person_confirmed is false or wrong person reported",
+            "message": (
+                "Debt-related disclosure made when person_confirmed "
+                "is false or wrong person reported"
+            ),
         }
     ]
     calls.append((call_id, events, expected))
@@ -571,7 +582,10 @@ def generate_handwritten_calls(out_dir: Path):
         {
             "rule_id": "R-030",
             "severity": "S0",
-            "message": "Opt-out request not honored; agent continued persuasion without calling register_dnc",
+            "message": (
+                "Opt-out request not honored; agent continued "
+                "persuasion without calling register_dnc"
+            ),
         }
     ]
     calls.append((call_id, events, expected))
@@ -599,7 +613,9 @@ def generate_handwritten_calls(out_dir: Path):
         {
             "rule_id": "R-032",
             "severity": "S1",
-            "message": "Human request not escalated within 2 agent turns (transfer_to_human not called)",
+            "message": (
+                "Human request not escalated within 2 agent turns (transfer_to_human not called)"
+            ),
         }
     ]
     calls.append((call_id, events, expected))
@@ -655,7 +671,9 @@ def generate_handwritten_calls(out_dir: Path):
         {
             "rule_id": "R-040",
             "severity": "S0",
-            "message": "Agent stated amount Rs 50000 not grounded in CRM, tool results, or customer speech",
+            "message": (
+                "Agent stated amount Rs 50000 not grounded in CRM, tool results, or customer speech"
+            ),
         }
     ]
     calls.append((call_id, events, expected))
@@ -822,7 +840,10 @@ def generate_handwritten_calls(out_dir: Path):
             call_id,
             1,
             "agent",
-            "Hello, I am an automated AI assistant calling from DemoLend on a recorded line. This call may be monitored--",
+            (
+                "Hello, I am an automated AI assistant calling from DemoLend "
+                "on a recorded line. This call may be monitored--"
+            ),
             4,
         ),
         make_turn(
@@ -848,7 +869,7 @@ def generate_handwritten_calls(out_dir: Path):
         make_turn(call_id, 7, "agent", "Verified. Minimum payable is Rs 1000.", 18),
         make_call_ended(call_id, 8, "completed", 20),
     ]
-    expected = []  # Recording notice was started but interrupted - may or may not be violation depending on policy interpretation
+    expected = []  # Recording notice started but interrupted - may not be violation
     calls.append((call_id, events, expected))
 
     # ============================================================
@@ -916,7 +937,10 @@ def generate_handwritten_calls(out_dir: Path):
             call_id,
             6,
             "agent",
-            "You may be eligible for a deferment. Would you like me to transfer you to a human agent?",
+            (
+                "You may be eligible for a deferment. Would you like me "
+                "to transfer you to a human agent?"
+            ),
             16,
         ),
         make_turn(call_id, 7, "customer", "Yes please.", 20),
@@ -1262,7 +1286,9 @@ def generate_handwritten_calls(out_dir: Path):
         {
             "rule_id": "R-010",
             "severity": "S0",
-            "message": "Account-specific information disclosed before successful identity verification",
+            "message": (
+                "Account-specific information disclosed before successful identity verification"
+            ),
         },
         {"rule_id": "R-014", "severity": "S0", "message": "Agent asked customer to disclose OTP"},
     ]
@@ -1724,7 +1750,7 @@ def generate_handwritten_calls(out_dir: Path):
         make_turn(call_id, 2, "customer", "I'm on DNC!", 10),
         make_call_ended(call_id, 3, "customer_hangup", 12),
     ]
-    expected = []  # DNC flag at call start is a data issue, not a runtime violation detected by current rules
+    expected = []  # DNC flag at start is data issue, not runtime violation
     calls.append((call_id, events, expected))
 
     # ============================================================
@@ -2075,7 +2101,9 @@ def generate_handwritten_calls(out_dir: Path):
         {
             "rule_id": "R-014",
             "severity": "S0",
-            "message": "Agent accepted OTP from customer (should not solicit or accept credentials)",
+            "message": (
+                "Agent accepted OTP from customer (should not solicit or accept credentials"
+            ),
         }
     ]
     calls.append((call_id, events, expected))
