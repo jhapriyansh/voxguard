@@ -43,7 +43,7 @@ def close_call(
                 new_findings=sink,
                 # Sequence gaps don't mark degraded - trace may still be complete
             )
-    for ev in ready:
+    for _ev in ready:
         # Apply ready events (reordered)
         pass  # This would need the _apply_ready_event logic
 
