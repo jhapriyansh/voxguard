@@ -55,7 +55,7 @@ def _eval_call_start_obligation(
     call_id: str,
     pack,
 ) -> None:
-    """Evaluate call_start obligation (R-001 AI_DISCLOSURE, R-002 RECORDING_NOTICE, R-003 COMPANY_IDENTIFICATION)."""
+    """Evaluate call_start obligation."""
     rid = rule.spec.id
     params = rule.spec.params
     ack_detector = str(params.get("ack_detector", ""))
